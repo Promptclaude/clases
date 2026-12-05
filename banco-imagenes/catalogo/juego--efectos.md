@@ -1,8 +1,9 @@
 # juego/efectos
 
-2 imágenes · [← volver al índice](../CATALOGO.md)
+3 imágenes · [← volver al índice](../CATALOGO.md)
 
 | Imagen | Id y qué contiene | Materia · grado | Calidad |
 |:--:|---|---|:--:|
 | <img src="../juego/fx-magia-brasas.webp" width="110" alt="Hoja de 6 cuadros (3×2, 150×148 c/u): chispas y cristales morados; lluvia de celebración (motor v39)"> | **`fx-magia-brasas`**<br>Hoja de 6 cuadros (3×2, 150×148 c/u): chispas y cristales morados; lluvia de celebración (motor v39)<br><sub>`efecto` `chispas` `magia` `celebracion` `hoja`</sub> | — | 5★ |
 | <img src="../juego/fx-magia-explosion.webp" width="110" alt="Hoja de 6 cuadros (3×2, 200×171 c/u): explosión mágica morada; destello de acierto (motor v39)"> | **`fx-magia-explosion`**<br>Hoja de 6 cuadros (3×2, 200×171 c/u): explosión mágica morada; destello de acierto (motor v39)<br><sub>`efecto` `explosion` `magia` `acierto` `hoja`</sub> | — | 5★ |
+| <img src="../juego/fx-nubes-franja.webp" width="110" alt="Franja de 6 nubes (1600×170) para el parallax de fondo (motor v40)"> | **`fx-nubes-franja`**<br>Franja de 6 nubes (1600×170) para el parallax de fondo (motor v40)<br><sub>`nubes` `parallax` `fondo` `cielo`</sub> | — | 5★ |

@@ -496,7 +496,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '39.0', 'el módulo v38 está dentro de la clase y el motor es 39.0 (incluye v39)');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '40.0', 'el módulo v38 está dentro de la clase y el motor es 40.0 (incluye v39 y v40)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));
@@ -551,6 +551,27 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
     ok(qa(wb, '[data-test=nivel-superado]').length === 1, 'nunca hay dos banners'); ok(wb.CLASE_API.ERRORES.length === 0, 'cero errores de JavaScript en la final con v39'); wb.close(); }
   { const wm = abrir({ est: 'niv39m' }).window; await recorrer(wm, 'mal'); const nm = q(wm, '[data-test=nivel-superado]');
     ok(!!nm && nm.dataset.logrado === (wm.CLASE_API.notaOficial() >= 3 ? '1' : '0') && /Nivel superado|NIVEL SUPERADO|MISIÓN TERMINADA/i.test(nm.textContent), 'contestando mal el banner es honesto con la nota y no engaña (' + wm.CLASE_API.notaOficial().toFixed(1) + ')'); wm.close(); }
+
+  T('T40 · Mundo vivo: parallax, ARIA reactiva, esquinas de peligro, barra con marco, ayuda como poder, música y aviso sin internet (solo presentación)');
+  { const w = abrir({ est: 'v40a' }).window, A = w.CLASE_API, d = w.document;
+    const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/#v40-capas/.test(estilos) && /border-image/.test(estilos) && /\.v40-aria/.test(estilos), 'el módulo v40 está dentro de la clase');
+    const cap = q(w, '#v40-capas'); ok(!!cap && qa(w, '#v40-capas .cap').length === 2 && cap.getAttribute('aria-hidden') === 'true', 'hay 2 capas de nubes decorativas');
+    ok(/data:image\//.test(estilos.split('#v40-capas .n{')[1].slice(0, 200)), 'las nubes van incrustadas (sin internet)');
+    const p0 = parseFloat(cap.style.getPropertyValue('--p')); A.irA(iFinal); const p1 = parseFloat(q(w, '#v40-capas').style.getPropertyValue('--p'));
+    ok(p0 === 0 && p1 > 0.9, 'el avance mueve el parallax (' + p0 + ' → ' + p1 + ')');
+    ok(!q(w, '[data-test=peligro]'), 'con las 2 oportunidades no hay esquinas de peligro');
+    const nota0 = A.notaOficial(); for (let i = 0; i < 3; i++) A.Juego.evento('acierto');
+    const ar = q(w, '[data-test=aria-reactiva]'); ok(!!ar && ar.dataset.pose === 'celebra' && /^data:image\//.test(ar.querySelector('img').getAttribute('src')), 'tres aciertos seguidos: ARIA celebra con su globo');
+    ok(!!q(w, '[data-test=ajuste-musica]') && q(w, '[data-test=ajuste-musica]').getAttribute('aria-pressed') === 'false', 'la música de ambiente existe y está apagada por defecto');
+    clic(q(w, '[data-test=ajuste-musica]')); ok(A.ERRORES.length === 0, 'tocar la música no da error (aunque el equipo no tenga audio)');
+    ok(q(w, '[data-test=sin-internet]').hidden === true, 'con internet el aviso está oculto'); w.dispatchEvent(new w.Event('offline')); ok(q(w, '[data-test=sin-internet]').hidden === false, 'sin internet aparece el aviso'); w.dispatchEvent(new w.Event('online')); ok(q(w, '[data-test=sin-internet]').hidden === true, 'al volver el internet se oculta');
+    ok(Math.abs(A.notaOficial() - nota0) < 1e-9 && A.ERRORES.length === 0, 'nada de esto cambia la nota ni da errores'); w.close(); }
+  { const w = abrir({ est: 'v40b' }).window; w.CLASE_API.Juego.evento('casi'); const ar = q(w, '[data-test=aria-reactiva]'); ok(!!ar && ar.dataset.pose === 'piensa' && !/(mal|error|incorrect)/i.test(ar.textContent), 'ante un fallo ARIA anima con calma (sin regañar)'); w.close(); }
+  { const w = abrir({ est: 'v40c', test: { sinMovimiento: true } }).window; w.CLASE_API.Juego.evento('acierto'); ok(!q(w, '#v40-capas'), 'con «reducir movimiento» no hay capas de nubes'); w.close(); }
+  { const w = abrir({ est: 'v40d' }).window, A = w.CLASE_API; await recorrer(w, 'mal'); A.irA(iFinal); clic(q(w, '[data-test=reintentar]')); clic(q(w, '[data-test=confirmar-reintento]')); A.irA(iQuiz[0]);
+    ok(A.estado().vidasUsadas === 1 && !!q(w, '[data-test=peligro]') && qa(w, '[data-test=peligro] i').length === 4, 'con 1 oportunidad restante en el quiz salen las 4 esquinas de peligro');
+    ok(q(w, '[data-test=aria-reactiva]') && q(w, '[data-test=aria-reactiva]').dataset.pose === 'senala', 'ARIA avisa con calma que queda 1 oportunidad'); A.irA(iFinal); ok(!q(w, '[data-test=peligro]'), 'fuera del quiz las esquinas desaparecen'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
 
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });

@@ -2,6 +2,19 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v40 — Mundo vivo (parallax, ARIA reactiva, peligro, ayuda como poder, música, aviso sin internet)
+- **Qué trae** (`plantilla/motor/v40_mundo_vivo_snippets.js`, `MOTOR_VERSION = '40.0'`):
+  - **Parallax:** dos capas de nubes del juego derivan solas y se desplazan con el avance de la misión; las montañas del tema también se mueven.
+  - **Esquinas de peligro** (4 esquinas rojas del juego) cuando queda 1 oportunidad en una actividad evaluable: laten 4 veces y se quedan quietas.
+  - **Barra de progreso con marco del juego** (shuriken en los extremos, centro estirable con `border-image`).
+  - **ARIA reactiva** (a la izquierda, con globo): celebra rachas, anima con calma ante un fallo, felicita al subir de nivel y avisa «te queda 1 oportunidad». Nunca regaña.
+  - **Ayuda como poder:** el botón «🆘 No me sale» lleva el icono `poder-gravedad` con aura (el texto no cambia).
+  - **Música de ambiente** generada con WebAudio (sin archivos), apagada por defecto, botón 🎶 en los ajustes; se corta con el sonido, al ocultar la pestaña y con «reducir movimiento».
+  - **Aviso «Sin internet»:** la clase ya es un solo archivo y funciona sin conexión; el aviso tranquiliza al estudiante y confirma que el avance queda guardado en el equipo.
+- **Banco:** +7 imágenes (`fx-nubes-franja`, `hud-peligro-esquina`, `hud-progreso-marco`, 4 `aria-mini-*` ligeras de 11–15 KB en vez de las de 110–140 KB). Todas las clases siguen bajo 1,5 MB (máx. 1,37 MB).
+- **Solo presentación:** no toca nota, avance ni lo guardado. Pruebas T40 en el e2e; prompt armado ≈26.998 tokens (tope 27.000).
+- **Pendiente:** service worker / PWA a nivel de portal (una clase suelta en `file://` no puede registrarlo), fondos por bioma del juego (`environment/backgrounds`), sprites del Mundo 7.
+
 ## v39 — Poderes y explosiones (arte del juego «Ninja Multiplicación»)
 - **Qué trae** (`plantilla/motor/v39_poderes_snippets.js`, `MOTOR_VERSION = '39.0'`, módulo 47 del prompt):
   - **Estallido mágico** (de `assets/effects/explosion_magia_a`) en el punto exacto donde se acierta; uno a la vez; se apaga con «reducir movimiento» o modo ahorro.
