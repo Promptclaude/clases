@@ -498,7 +498,9 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   {
     T('T38 · Juego pro: letra de cartel, pista 💡 (solo práctica), repaso de errores y estrellas secretas');
     const w = abrir({ est: 'pro38' }).window, A = w.CLASE_API;
-    ok(A.MOTOR_VERSION === '38.0', 'el motor es 38.0');
+    ok(/^38\./.test(A.MOTOR_VERSION), 'el motor es de la serie 38');
+    await sleep(40);
+    ok(!!q(w, '#v35-cofre .v38-m') && /🪙\s*\d+/.test(q(w, '[data-test=monedas]').textContent), 'la moneda gira y el número de monedas se sigue leyendo igual');
     ok(/Lilita One/.test(w.document.head.innerHTML) && /data:font\/woff2;base64,/.test(w.document.head.innerHTML), 'la letra de cartel va incrustada (sin internet)');
     // estrellas secretas
     let halladas = 0;

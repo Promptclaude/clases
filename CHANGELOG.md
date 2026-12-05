@@ -8,6 +8,7 @@
   - **Pista 💡** (de `poderes/pista-reloj.js`): se gana con racha ×3 (máx. 2) y tacha respuestas malas **solo en juegos de práctica** (`minijuego`, `relampago` con 3+ opciones); nunca en quiz ni reto final.
   - **Repaso de errores** (de `educativo/repaso-errores.js`): «📚 Para repasar» en la pantalla final con lo fallado, la correcta y el porqué.
   - **3 ⭐ secretas** (de `secretos/flores-doradas.js`): escondidas en pantallas fijas por clase, recordadas por estudiante; no suman nota.
+  - **Moneda que gira y corazones que laten** (38.1; la moneda es la tira de 6 cuadros de `assets/ui/hud/animados/moneda_girando.webp`, +≈48 KB por clase; el corazón es solo CSS y late más rápido con 1 vida). El texto «🪙 N» no cambia, así que lectores de pantalla y pruebas lo leen igual. Se apagan con modo ahorro o «reducir movimiento».
   - **Encabezado compacto en celular** y la racha 🔥 de v37 ya no tapa «XP» ni «Próximo cofre».
 - **Pruebas:** T38 en el e2e; módulo 46 del prompt (el prompt armado queda ≈26.800 tokens). Las 7 clases de ejemplo y la de referencia se reconstruyeron con el motor 38.0.
 - **Pendiente (fase 3, ideas del juego):** selector de mundos con parallax, pantalla de resultados con marcos de cristal, intro por capas, explosiones/meteoros de celebración, moneda girando y corazón latiendo (`assets/ui/hud/animados`), modo sin conexión (`sw.js`).
