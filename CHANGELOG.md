@@ -2,6 +2,15 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v39 — Poderes y explosiones (arte del juego «Ninja Multiplicación»)
+- **Qué trae** (`plantilla/motor/v39_poderes_snippets.js`, `MOTOR_VERSION = '39.0'`, módulo 47 del prompt):
+  - **Estallido mágico** (de `assets/effects/explosion_magia_a`) en el punto exacto donde se acierta; uno a la vez; se apaga con «reducir movimiento» o modo ahorro.
+  - **Banner «¡NIVEL SUPERADO!»** al abrir la pantalla final (corona, chispas y estallido); con nota menor a 3.0 dice «¡MISIÓN TERMINADA!» y anima a repasar.
+  - **Logros con insignias de poderes** (de `assets/ui/poderes`) y aura dorada en los conseguidos.
+  - **Banco:** +10 imágenes (`fx-magia-explosion`, `fx-magia-brasas`, 8 `poder-*`), ≈+150 KB por clase (todas siguen bajo 1,5 MB).
+- **Solo presentación:** no toca nota, avance ni lo guardado. Pruebas T39 en el e2e; prompt armado en ≈26.990 tokens (tope 27.000).
+- **Pendiente:** escena con capas y parallax, mascota ARIA reactiva, ayudas como poderes, sonido ambiente, modo sin conexión, GIF del HUD.
+
 ## v38 — Aventura (historia, villano, jefe con cara y misión de repaso)
 - **Por qué:** al comparar una clase real en celular (390 px) con el juego de las tablas, las clases seguían siendo una tarjeta blanca sin historia; el juego abre con cinemática y villano. Se trasladó lo que sirve sin tocar nota, avance ni lo guardado.
 - **Qué trae** (`plantilla/motor/v38_aventura_snippets.js`, `MOTOR_VERSION = '38.0'`, módulo 46 del prompt):
