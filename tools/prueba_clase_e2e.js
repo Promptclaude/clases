@@ -11,12 +11,13 @@ const ok = (c, m) => { pasos++; if (!c) { fallos++; console.log('  ❌', m); } e
 const T = n => { bloque = n; console.log('\n' + n); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function abrir({ est = 'ana', grupo = '501', storage = null, test = {}, rompeStorage = false } = {}) {
-  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://localhost/clase.html?est=${est}&grupo=${grupo}`,
+function abrir({ est = 'ana', grupo = '501', storage = null, test = {}, rompeStorage = false, ruta = 'clase.html' } = {}) {
+  const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://localhost/${ruta}?est=${est}&grupo=${grupo}`,
     beforeParse(w) {
       w.__TEST__ = Object.assign({ factor: 0.02, rescateS: 0.4, sinIntro: true, antiDobleMs: 60 }, test);
       if (storage) for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
       if (rompeStorage) w.Storage.prototype.setItem = function () { throw new Error('cuota llena'); };
+      if (test.swFalso) { const sw = { registrados: [], enviados: [], oyente: null, controller: null, register(r) { this.registrados.push(r); return Promise.resolve({}); }, addEventListener(tp, f) { if (tp === 'message') this.oyente = f; } }; sw.ready = Promise.resolve({ active: { postMessage: m => sw.enviados.push(m) } }); Object.defineProperty(w.navigator, 'serviceWorker', { value: sw, configurable: true }); }
     } });
   return dom;
 }
@@ -496,7 +497,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '40.0', 'el módulo v38 está dentro de la clase y el motor es 40.0 (incluye v39 y v40)');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '41.0', 'el módulo v38 está dentro de la clase y el motor es 41.0 (incluye v39, v40 y v41)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));
@@ -572,6 +573,22 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   { const w = abrir({ est: 'v40d' }).window, A = w.CLASE_API; await recorrer(w, 'mal'); A.irA(iFinal); clic(q(w, '[data-test=reintentar]')); clic(q(w, '[data-test=confirmar-reintento]')); A.irA(iQuiz[0]);
     ok(A.estado().vidasUsadas === 1 && !!q(w, '[data-test=peligro]') && qa(w, '[data-test=peligro] i').length === 4, 'con 1 oportunidad restante en el quiz salen las 4 esquinas de peligro');
     ok(q(w, '[data-test=aria-reactiva]') && q(w, '[data-test=aria-reactiva]').dataset.pose === 'senala', 'ARIA avisa con calma que queda 1 oportunidad'); A.irA(iFinal); ok(!q(w, '[data-test=peligro]'), 'fuera del quiz las esquinas desaparecen'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+
+  T('T41 · Sin conexión de verdad (service worker) y HUD animado: marca de shuriken en la barra y última oportunidad que late (solo presentación)');
+  { const w = abrir({ est: 'v41a' }).window, A = w.CLASE_API, d = w.document;
+    const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/\.v41-marca/.test(estilos) && /v41Gira/.test(estilos), 'el módulo v41 está dentro de la clase');
+    const m = q(w, '[data-test=marca-progreso]'); ok(!!m && m.getAttribute('aria-hidden') === 'true' && /data:image\//.test(estilos.split('.v41-marca{')[1].slice(0, 300)), 'hay una marca decorativa en la barra y el shuriken va incrustado');
+    const pct = () => Math.round(((A.estado().slide + 1) / A.estado().total) * 100) + '%';
+    ok(m.style.left === pct(), 'la marca está donde va el estudiante (' + m.style.left + ')'); A.irA(iFinal); ok(q(w, '[data-test=marca-progreso]').style.left === '100%' && qa(w, '[data-test=marca-progreso]').length === 1, 'al final la marca llega al 100% y nunca se duplica');
+    ok(A.ERRORES.length === 0, 'cero errores de JavaScript (abierta como archivo local, sin service worker)'); w.close(); }
+  { const w = abrir({ est: 'v41b', test: { swFalso: true }, ruta: 'clases/plantilla/ejemplos/x.html' }).window; await sleep(60); const sw = w.navigator.serviceWorker;
+    ok(sw.registrados.length === 1 && sw.registrados[0] === '/clases/sw.js', 'publicada en un sitio web, se registra el service worker de la raíz (' + sw.registrados[0] + ')');
+    ok(sw.enviados.length === 1 && sw.enviados[0].tipo === 'guardar' && /x\.html/.test(sw.enviados[0].url), 'la clase le pide al service worker guardarse a sí misma');
+    sw.oyente({ data: { tipo: 'guardado' } }); ok(/guardada/.test(q(w, '#toast').textContent), 'cuando queda guardada avisa «puedes abrirla sin internet»'); sw.oyente({ data: { tipo: 'guardado' } }); ok(sw.registrados.length === 1, 'el aviso y el registro ocurren una sola vez'); ok(w.CLASE_API.ERRORES.length === 0, 'cero errores con service worker'); w.close(); }
+  { const w = abrir({ est: 'v41c', test: { swFalso: true } }).window; await sleep(40); ok(w.navigator.serviceWorker.registrados.length === 0, 'si no se sabe dónde está sw.js, no registra nada (y no estorba)'); w.close(); }
+  { const w = abrir({ est: 'v41d' }).window, A = w.CLASE_API; await recorrer(w, 'mal'); A.irA(iFinal); clic(q(w, '[data-test=reintentar]')); clic(q(w, '[data-test=confirmar-reintento]')); A.irA(iQuiz[0]);
+    ok(!!q(w, '#vidas-hud.v41-ultima'), 'con 1 oportunidad restante en el quiz, la última late'); A.irA(iFinal); ok(!q(w, '#vidas-hud.v41-ultima'), 'fuera del quiz deja de latir'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
 
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generado": "2026-11-03",
- "total": 857,
+ "total": 858,
  "campos": {
   "estado": "aprobada | por_revisar | especifica | descartada",
   "calidad": "1-5 (resolución+nitidez)",
@@ -28162,6 +28162,29 @@
    "tiene_texto": false,
    "texto": "",
    "origen": "arte propio (juego Ninja Multiplicación / ARIA), banco-imagenes/personajes/aria-v2/aria-v2-senala.webp, convertido a WebP",
+   "estado": "aprobada",
+   "calidad": 5,
+   "usada_en": []
+  },
+  {
+   "id": "fx-shuriken-espiritual",
+   "archivo": "juego/fx-shuriken-espiritual.webp",
+   "svg": "",
+   "categoria": "juego",
+   "subcategoria": "efectos",
+   "uso": "Tira de 8 cuadros (68×72 c/u): shuriken con fuego girando; marca de la barra de progreso (motor v41)",
+   "tags": [
+    "shuriken",
+    "progreso",
+    "animado",
+    "tira"
+   ],
+   "ancho": 544,
+   "alto": 72,
+   "transparente": true,
+   "tiene_texto": false,
+   "texto": "",
+   "origen": "arte propio del juego Ninja Multiplicación (assets/nivel1/animados/shuriken_espiritual_8.webp), reducido",
    "estado": "aprobada",
    "calidad": 5,
    "usada_en": []

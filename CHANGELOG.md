@@ -2,6 +2,16 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v41 — Sin conexión de verdad + HUD animado
+- **Qué trae** (`sw.js` en la raíz, `plantilla/motor/v41_sin_conexion_hud_snippets.js`, `MOTOR_VERSION = '41.0'`):
+  - **Service worker** (`sw.js`): publicada en un sitio web, cada clase se guarda sola para abrirse sin internet (HTML «red primero», imágenes «caché primero», máx. 30 archivos). La ruta se deduce para clases dentro de `/plantilla/` o se indica con `<meta name="clase-sw">`. Abierta como archivo (`file://`) no hace nada.
+  - **Marca animada en la barra de progreso:** el shuriken con fuego del juego (8 cuadros reales de `shuriken_espiritual_8`) marca dónde va el estudiante.
+  - **Última oportunidad que late** (5 latidos y se queda quieta).
+- **Los «GIF» del HUD del juego** (`esquinas_rojas_peligro.gif`, `barra_progreso_shuriken.gif`) son hojas de piezas (cada cuadro es una esquina o un trozo distinto), no animaciones; sus equivalentes ya estaban en v40. La animación real viene de `shuriken_espiritual_8`.
+- **Banco:** +1 imagen (`fx-shuriken-espiritual`, 29 KB). Clases entre 1,15 y 1,35 MB.
+- **Pruebas:** `pruebas/prueba_sw.js` (12 comprobaciones del service worker con entorno simulado) y T41 en el e2e (service worker simulado). Prompt armado ≈26.998 tokens.
+- **Pendiente:** fondos por bioma (`environment/backgrounds`) y sprites del Mundo 7.
+
 ## v40 — Mundo vivo (parallax, ARIA reactiva, peligro, ayuda como poder, música, aviso sin internet)
 - **Qué trae** (`plantilla/motor/v40_mundo_vivo_snippets.js`, `MOTOR_VERSION = '40.0'`):
   - **Parallax:** dos capas de nubes del juego derivan solas y se desplazan con el avance de la misión; las montañas del tema también se mueven.

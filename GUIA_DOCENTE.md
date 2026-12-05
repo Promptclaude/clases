@@ -54,6 +54,15 @@ Cada actividad sin nota da **🪙 monedas** al terminarla: 10 si la acierta, 5 s
 ## Cómo se ve la clase
 Cada pantalla trae una **cinta de color** (🧠 Aprende, 🤝 Lo hacemos juntos, 💪 Ahora tú, 🎮 ¡A jugar!, 🧪 Comprueba…) para que el estudiante sepa en qué parte va, y cada clase puede tener su **tema de color** (espacio, océano, bosque, volcán, dulce o desierto) para que no se vean todas iguales. Pide uno que combine con la historia y distinto al de la clase anterior. En celular, la ayuda «Cómo se juega» se abre sola la primera vez de cada actividad y después queda en una línea.
 
+## Que las clases funcionen sin internet (opcional)
+
+Cada clase ya es un solo archivo con todo incrustado, así que funciona sin internet si la tienes descargada. Si además **publicas** las clases en un sitio web (por ejemplo GitHub Pages), el archivo `sw.js` de la raíz del repositorio hace que cada clase se guarde sola en el equipo del estudiante la primera vez que la abre con internet; después se abre sin conexión y aparece el aviso «✅ Esta clase quedó guardada».
+
+1. Activa GitHub Pages del repositorio (Settings → Pages → rama `main`, carpeta raíz).
+2. No hagas nada más para las clases dentro de `plantilla/…`: la ruta de `sw.js` se deduce sola.
+3. Si publicas una clase en otra carpeta o sitio, agrega en su `<head>`: `<meta name="clase-sw" content="/ruta/de/tu/sw.js">`.
+4. El progreso del estudiante no se mezcla con esto: sigue guardándose en su navegador como siempre.
+
 ## 6. Antes de usarla con estudiantes
 - Ábrela una vez en un equipo del laboratorio: es lo único que las pruebas no cubren (cómo se ve y qué tan rápido va).
 - Lee las cuentas y las respuestas correctas: la puerta recalcula las operaciones, pero la revisión pedagógica es tuya.

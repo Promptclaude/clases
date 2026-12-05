@@ -1,6 +1,6 @@
 # Catálogo visual del banco de imágenes
 
-546 imágenes usables (de 857 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
+547 imágenes usables (de 858 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
 
 **Cómo usarlas en una clase:** `"imagen": "asset://ID", "alt": "…el alt del catálogo…"`. Buscar por contenido: `python3 _herramientas/buscar_banco.py palabra --alt`.
 
@@ -23,7 +23,7 @@
 | [interfaz/portada](catalogo/interfaz--portada.md) | 5 | Cohete rojo y blanco despegando con es; Emblema: escudo azul con un cohete y u; Planeta naranja con anillo y estrellas… |
 | [juego](catalogo/juego.md) | 37 | Acierto; Bandera de cuadros blanca y negra de m; Bloqueado… |
 | [juego/aria](catalogo/juego--aria.md) | 4 | ARIA celebrando, versión ligera (150 p; ARIA con pulgar arriba, versión ligera; ARIA pensando, versión ligera (150 px)… |
-| [juego/efectos](catalogo/juego--efectos.md) | 3 | Franja de 6 nubes (1600×170) para el p; Hoja de 6 cuadros (3×2, 150×148 c/u): ; Hoja de 6 cuadros (3×2, 200×171 c/u): … |
+| [juego/efectos](catalogo/juego--efectos.md) | 4 | Franja de 6 nubes (1600×170) para el p; Hoja de 6 cuadros (3×2, 150×148 c/u): ; Hoja de 6 cuadros (3×2, 200×171 c/u): … |
 | [juego/fondos-tema](catalogo/juego--fondos-tema.md) | 6 | Silueta de montañas para el borde infe… |
 | [juego/hud](catalogo/juego--hud.md) | 2 | Esquina roja agrietada (vidas bajas): ; Marco de barra de progreso con shurike… |
 | [juego/poderes](catalogo/juego--poderes.md) | 8 | Poder: cohete (logro «Todos los juegos; Poder: corona dorada (logro «Nota de o; Poder: flor de hielo (logro «Sin perde… |
