@@ -1,6 +1,6 @@
 # Catálogo visual del banco de imágenes
 
-527 imágenes usables (de 838 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
+539 imágenes usables (de 850 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
 
 **Cómo usarlas en una clase:** `"imagen": "asset://ID", "alt": "…el alt del catálogo…"`. Buscar por contenido: `python3 _herramientas/buscar_banco.py palabra --alt`.
 
@@ -22,7 +22,9 @@
 | [interfaz/periodos](catalogo/interfaz--periodos.md) | 6 | Calendario de semana con una estrella ; Camino de juego de mesa con casillas y; Insignia hexagonal amarilla con el núm… |
 | [interfaz/portada](catalogo/interfaz--portada.md) | 5 | Cohete rojo y blanco despegando con es; Emblema: escudo azul con un cohete y u; Planeta naranja con anillo y estrellas… |
 | [juego](catalogo/juego.md) | 37 | Acierto; Bandera de cuadros blanca y negra de m; Bloqueado… |
+| [juego/efectos](catalogo/juego--efectos.md) | 2 | Hoja de 6 cuadros (3×2, 150×148 c/u): ; Hoja de 6 cuadros (3×2, 200×171 c/u): … |
 | [juego/fondos-tema](catalogo/juego--fondos-tema.md) | 6 | Silueta de montañas para el borde infe… |
+| [juego/poderes](catalogo/juego--poderes.md) | 8 | Poder: cohete (logro «Todos los juegos; Poder: corona dorada (logro «Nota de o; Poder: flor de hielo (logro «Sin perde… |
 | [matematicas/base10](catalogo/matematicas--base10.md) | 4 | Bloque de base 10: centena (placa de 1; Bloque de base 10: decena (barra de 10; Bloque de base 10: millar (cubo de 100… |
 | [matematicas/dinero](catalogo/matematicas--dinero.md) | 7 | Billete genérico de 10000 (ilustración; Billete genérico de 2000 (ilustración ; Billete genérico de 5000 (ilustración … |
 | [matematicas/fracciones](catalogo/matematicas--fracciones.md) | 44 | Barra con 1/10 pintado; Barra con 1/2 pintado; Barra con 1/3 pintado… |
@@ -32,6 +34,7 @@
 | [personajes/avatares](catalogo/personajes--avatares.md) | 30 | ; Avatar de niña con cabello afro, moños; Avatar de niña con trenzas oscuras y c… |
 | [personajes/boli](catalogo/personajes--boli.md) | 21 | Bolí (ave azul con antena dorada) con ; Bolí (versión 2) animando con pompones; Bolí (versión 2) con birrete y diploma… |
 | [personajes/npc](catalogo/personajes--npc.md) | 16 | … |
+| [personajes/villano](catalogo/personajes--villano.md) | 2 | El Rey del Caos (busto): cara del jefe; El Rey del Caos (cuerpo completo): vil… |
 | [premios](catalogo/premios.md) | 14 | ; ARIA con birrete y diploma, pergamino ; ARIA con cohete y pergamino «¡Subí a s… |
 | [tematicos/decimales](catalogo/tematicos--decimales.md) | 47 | ; 10 barras amarillas de decena igual a ; Balanza de platillos que compara 2,09 … |
 | [tematicos/detectives](catalogo/tematicos--detectives.md) | 8 | ; Detective con forma de papa y lupa fre; Detective niña con lupa frente a la pi… |

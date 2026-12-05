@@ -496,7 +496,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '38.0', 'el módulo v38 está dentro de la clase y el motor es 38.0');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '39.0', 'el módulo v38 está dentro de la clase y el motor es 39.0 (incluye v39)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));
@@ -532,6 +532,25 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
     ok(wm.CLASE_API.ERRORES.length === 0, 'cero errores de JavaScript con la misión de repaso'); wm.close();
     const wb = abrir({ est: 'rep38b' }).window; await recorrer(wb, 'bien'); const rb = q(wb, '[data-test=repaso]'), nb = rb ? +rb.dataset.n : -1;
     ok(!!rb && nb >= 0 && nb < nm, 'contestando bien quedan menos pendientes (' + nb + ' vs ' + nm + ')'); wb.close(); }
+
+  T('T39 · Poderes y explosiones: estallido mágico al acertar, banner «Nivel superado» y logros con insignias de poderes (solo presentación)');
+  { const w = abrir({ est: 'fx39' }).window, A = w.CLASE_API, d = w.document;
+    const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/\.v39-estallido/.test(estilos) && /\.v39-nivel/.test(estilos), 'el módulo v39 está dentro de la clase');
+    ok(!q(w, '.v39-estallido'), 'antes de acertar no hay estallido');
+    const nota0 = A.notaOficial(); A.Juego.evento('acierto'); A.Juego.evento('acierto');
+    const e = qa(w, '.v39-estallido'); ok(e.length === 1 && /url\(["']?data:image\//.test(e[0].getAttribute('style')), 'acertar muestra UN estallido con la imagen incrustada (sin internet)');
+    ok(e[0].getAttribute('aria-hidden') === 'true', 'el estallido es decorativo (aria-hidden) y no captura toques');
+    A.Juego.evento('casi'); ok(Math.abs(A.notaOficial() - nota0) < 1e-9, 'el estallido no cambia la nota');
+    ok(A.ERRORES.length === 0, 'cero errores de JavaScript con el estallido'); w.close(); }
+  { const w = abrir({ est: 'fx39q', test: { sinMovimiento: true } }).window; w.CLASE_API.Juego.evento('acierto'); ok(!q(w, '.v39-estallido'), 'con «reducir movimiento» no hay estallido'); w.close(); }
+  { const wb = abrir({ est: 'niv39b' }).window; await recorrer(wb, 'bien'); const nb = q(wb, '[data-test=nivel-superado]');
+    ok(!!nb && nb.dataset.logrado === (wb.CLASE_API.notaOficial() >= 3 ? '1' : '0'), 'la pantalla final trae el banner y refleja la nota (' + wb.CLASE_API.notaOficial().toFixed(1) + ')');
+    ok(!!nb && /NIVEL SUPERADO/.test(nb.textContent) && /^data:image\//.test(nb.querySelector('.v39-corona').getAttribute('src')), 'contestando bien dice «¡NIVEL SUPERADO!» y la corona va incrustada');
+    ok(qa(wb, '[data-test=logro-v37] img').length === 6 && qa(wb, '[data-test=logro-v37] img').every(i => /^data:image\//.test(i.getAttribute('src'))), 'los 6 logros usan insignias de poderes incrustadas');
+    ok(qa(wb, '[data-test=nivel-superado]').length === 1, 'nunca hay dos banners'); ok(wb.CLASE_API.ERRORES.length === 0, 'cero errores de JavaScript en la final con v39'); wb.close(); }
+  { const wm = abrir({ est: 'niv39m' }).window; await recorrer(wm, 'mal'); const nm = q(wm, '[data-test=nivel-superado]');
+    ok(!!nm && nm.dataset.logrado === (wm.CLASE_API.notaOficial() >= 3 ? '1' : '0') && /Nivel superado|NIVEL SUPERADO|MISIÓN TERMINADA/i.test(nm.textContent), 'contestando mal el banner es honesto con la nota y no engaña (' + wm.CLASE_API.notaOficial().toFixed(1) + ')'); wm.close(); }
 
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });

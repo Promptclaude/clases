@@ -222,12 +222,12 @@ function v37Logros() {
   const ef = SL.find(x => x.type === 'evalFinal'), buenas = ef ? (st.acts['quiz_resps_' + ef.id] || []).filter(r => r.correcta).length : 0;
   const cofres = v35Cofres(), todos = v35Monedas() >= cofres[4].umbral;
   const L = [
-    { id: 'sin-perder', img: 'asset://escudo', nom: 'Sin perder vidas', pista: 'Termina sin gastar oportunidades', ok: st.vidasUsadas === 0 },
-    { id: 'racha', img: 'asset://llama', nom: 'Imparable', pista: '5 aciertos seguidos', ok: v37RachaMax >= 5 },
-    { id: 'juegos', img: 'asset://cohete', nom: 'Todos los juegos', pista: 'Completa todos los juegos', ok: juegos.length > 0 && hechos === juegos.length },
-    { id: 'cofres', img: 'asset://cofre', nom: 'Coleccionista', pista: 'Abre los 5 cofres', ok: todos },
-    { id: 'jefe', img: 'asset://gema', nom: 'Rompe-jefes', pista: 'Derrota al jefe final', ok: !!ef && buenas === ef.preguntas.length },
-    { id: 'nota', img: 'asset://estrella', nom: 'Nota de oro', pista: 'Llega a 4.5 o más', ok: notaOficial() >= 4.5 }
+    { id: 'sin-perder', img: 'asset://poder-hielo', nom: 'Sin perder vidas', pista: 'Termina sin gastar oportunidades', ok: st.vidasUsadas === 0 },
+    { id: 'racha', img: 'asset://poder-rayo', nom: 'Imparable', pista: '5 aciertos seguidos', ok: v37RachaMax >= 5 },
+    { id: 'juegos', img: 'asset://poder-cohete', nom: 'Todos los juegos', pista: 'Completa todos los juegos', ok: juegos.length > 0 && hechos === juegos.length },
+    { id: 'cofres', img: 'asset://poder-iman', nom: 'Coleccionista', pista: 'Abre los 5 cofres', ok: todos },
+    { id: 'jefe', img: 'asset://poder-meteoro', nom: 'Rompe-jefes', pista: 'Derrota al jefe final', ok: !!ef && buenas === ef.preguntas.length },
+    { id: 'nota', img: 'asset://poder-corona', nom: 'Nota de oro', pista: 'Llega a 4.5 o más', ok: notaOficial() >= 4.5 }
   ], n = L.filter(x => x.ok).length;
   return '<div class="v37-logros" data-test="logros-v37"><h3>🏆 Tus logros: ' + n + ' de ' + L.length + '</h3><ul>' +
     L.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '" data-test="logro-v37" data-logro="' + x.id + '" data-ok="' + (x.ok ? 1 : 0) + '"><img src="' + x.img + '" alt=""><span>' + esc(x.nom) + '</span><small>' + (x.ok ? '¡Conseguido!' : esc(x.pista)) + '</small></li>').join('') + '</ul></div>';

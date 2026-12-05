@@ -790,6 +790,14 @@ El motor pinta solo: **cinemática de misión** de 3 paneles al empezar (ARIA av
 
 ---
 
+<!-- MÓDULO 47 -->
+
+## 🔴 PRIORIDAD 70 · PODERES (motor 39)
+
+El motor pinta solo el estallido, el banner «¡NIVEL SUPERADO!» y los logros: no los crees ni lo escribas en `final`. Íconos del banco: `poder-hielo|iman|cohete|rayo|meteoro|corona|puno|gravedad`.
+
+---
+
 ## ★ TARJETA FINAL — antes de entregar, verifica R1–R16 una por una
 
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)
