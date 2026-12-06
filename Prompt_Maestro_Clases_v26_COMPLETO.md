@@ -66,7 +66,7 @@ Cuando dos módulos parezcan decir cosas distintas, manda la columna "Fuente ún
 | Pruebas | **`CLASE_API` (38-D)** | las pruebas nuevas solo usan esa interfaz y el DOM |
 | Motivación, lenguaje, ritmo, calidad de contenido, accesibilidad, rúbrica de entrega | **44–49** (v24) | nunca pueden contradecir 39–43: si un efecto de juego bloquea, confunde o altera la nota, se quita |
 | **Cómo se construye una clase** (motor de referencia, datos JSON, puerta de calidad, informe de entrega) | **58–64** (v26) | **manda sobre todo lo demás**: el motor no se reescribe y sin informe VERDE no se entrega |
-| Arte, imágenes, intro, efectos (`Juego`), progresión, portal/liga, ARIA, pack de assets | **50–57** (v25) | nunca pueden contradecir 39–43: un efecto que bloquea, confunde, altera la nota o pasa de 1,5 MB se quita; solo imágenes propias |
+| Arte, imágenes, intro, efectos (`Juego`), progresión, portal/liga, ARIA, pack de assets | **50–57** (v25) | nunca pueden contradecir 39–43: un efecto que bloquea, confunde, altera la nota o pasa de 3 MB se quita; solo imágenes propias |
 | Código de una clase anterior | **este prompt** | la clase anterior es plantilla de código; si contradice una prioridad, manda la prioridad (38.1) |
 | `puedeAvanzar()`, `aplicarEstadoAvance()`, qué desbloquea cada tipo, rescate «No me sale» | **39** (v23) | se completa **intentando**, nunca acertando; reemplaza las tablas de 0-C, 3 y 4 y el código de 8-O |
 | Claridad de minijuegos/actividades y fallo/fin por tipo | **39-B** (v23) | tarjeta de 4 líneas; ningún minijuego espera un acierto para terminar |
@@ -7914,7 +7914,7 @@ Para un archivo existente: **no se regenera el contenido**. Se aplican, en este 
 
 ## 🔴 PRIORIDAD 48 · ALTA — QUE FUNCIONE EN LOS EQUIPOS REALES DEL LABORATORIO
 
-1. **Probar en pantalla pequeña (360 px) y en equipo lento:** un solo HTML < 1,5 MB sin imágenes pesadas; animaciones con `transform`/`opacity`; sin librerías externas obligatorias.
+1. **Probar en pantalla pequeña (360 px) y en equipo lento:** un solo HTML < 3 MB sin imágenes pesadas; animaciones con `transform`/`opacity`; sin librerías externas obligatorias.
 2. **Sonido siempre opcional** (hay botón 🔊/🔇; todo mensaje importante también es texto).
 3. **Nunca depender solo del color** (✅/❌ con ícono y texto) y contraste mínimo 4,5:1; objetivos táctiles ≥ 44 px.
 4. **Lectura en voz alta** de enunciados con la voz del navegador (botón 🔈) para estudiantes con dificultades lectoras.
@@ -7923,7 +7923,7 @@ Para un archivo existente: **no se regenera el contenido**. Se aplican, en este 
 
 **Checklist:**
 ```
-[ ] Probada a 360 px; HTML < 1,5 MB; sin dependencias externas obligatorias
+[ ] Probada a 360 px; HTML < 3 MB; sin dependencias externas obligatorias
 [ ] Sonido opcional; nada importante vive solo en audio ni solo en color
 [ ] Botón de lectura en voz alta; objetivos táctiles ≥ 44 px; contraste ≥ 4,5:1
 [ ] Funciona sin internet
@@ -8162,7 +8162,7 @@ function crearSfx(ctxFactory) {
 ## 🔴 PRIORIDAD 56 · ABSOLUTA — PIPELINE DEL PACK DE IMÁGENES REUTILIZABLE
 
 **Carpeta:** `banco-imagenes/` con `banco.json` (manifiesto: categoría, tags, calidad, estado), `personajes/`, `interfaz/`, `premios/`, `juego/`, `escenarios/`, `tematicos/` y las categorías nuevas que se agreguen. Los 46 ids del pack original (`aria-hola`, `estrella`…) siguen existiendo en el banco. **Se referencia por id** (`asset://aria-hola`); nunca por ruta a mano.
-**Herramientas** (`tools/`): `extraer_imagenes_de_clase.py` (saca las imágenes base64 de una clase vieja), `limpiar_recortes.py` (recorta, quita halos, quita fragmentos vecinos y **detecta recortes cortados**), `empaquetar_assets.py` (mete en la clase solo los `asset://` usados; falla si el peso pasa de 1,5 MB o si un id no existe).
+**Herramientas** (`tools/`): `extraer_imagenes_de_clase.py` (saca las imágenes base64 de una clase vieja), `limpiar_recortes.py` (recorta, quita halos, quita fragmentos vecinos y **detecta recortes cortados**), `empaquetar_assets.py` (mete en la clase solo los `asset://` usados; falla si el peso pasa de 3 MB o si un id no existe).
 
 **Flujo para subir un pack nuevo:**
 1. Dejar las imágenes en `assets-entrada/`.
@@ -8172,12 +8172,12 @@ function crearSfx(ctxFactory) {
 
 **Criterios para que una imagen entre al pack (todas):** fondo transparente real · el sujeto **no toca ningún borde** · sin halo blanco/sucio · lado mayor ≥ 256 px · un sujeto (más elementos pegados como estrellas o globo) · **sin personajes ni marcas de terceros** (50.1) · nombre en minúsculas con guiones, en español (`aria-hola`, `medalla-oro`).
 **Reglas de uso:** el kit (SVG) escala sin perder calidad y pesa 1–3 KB: se prefiere sobre un PNG; las ilustraciones grandes solo en WebP; los textos nunca van «quemados».
-**Ley de peso:** HTML final ≤ **1,5 MB** (antes las clases pesaban 4–9 MB por imágenes incrustadas repetidas).
+**Ley de peso:** HTML final ≤ **3 MB** (antes las clases pesaban 4–9 MB por imágenes incrustadas repetidas).
 
 **Checklist:**
 ```
 [ ] Toda imagen nueva pasó limpiar_recortes.py y los 7 criterios; las cortadas no se usan
-[ ] Todas las imágenes de la clase son asset://id y la clase se entrega con empaquetar_assets.py (≤ 1,5 MB)
+[ ] Todas las imágenes de la clase son asset://id y la clase se entrega con empaquetar_assets.py (≤ 3 MB)
 [ ] El manifiesto tiene uso y tags completos para cada asset nuevo
 ```
 
@@ -8187,7 +8187,7 @@ function crearSfx(ctxFactory) {
 | # | Criterio | |
 |---|---|---|
 | 1 | Cero personajes/marcas de terceros (50.1) | |
-| 2 | Imágenes solo `asset://`; HTML ≤ 1,5 MB (50.3, 56) | |
+| 2 | Imágenes solo `asset://`; HTML ≤ 3 MB (50.3, 56) | |
 | 3 | Efectos no bloquean ni tocan la nota; reduce-motion y sin sonido probados (52, T16) | |
 | 4 | Intro 3 tiempos, saltable, con «Presiona para empezar» (51) | |
 | 5 | Cada slide: protagonista visual + ARIA/compañero + ≤ 60 palabras (50.2) | |
@@ -8239,7 +8239,7 @@ Toda clase expone lo mismo, para que **el mismo runner** pruebe cualquier tema:
 
 **Comando único:** `python3 tools/puerta_de_calidad.py clase.html [--mutaciones]` → escribe `informe_calidad.md` y devuelve 🟢 VERDE o 🔴 ROJO.
 Corre, en orden:
-1. **Auditoría estática** (`auditar_clase.py`, ~22 comprobaciones): idioma, viewport, peso ≤ 1,5 MB, sin recursos externos, sin `asset://` sin resolver, sin imágenes > 150 KB, elementos obligatorios, **funciones críticas una sola vez**, **sello estricto**, `localStorage` solo en `almacen()`, reducir movimiento, capas FX sin bloquear toques, **sin marcas ni personajes de terceros**, ids únicos, empieza en intro y termina en final, **nunca > 2 slides seguidas del mismo tipo**, DBA declarado, **cada pregunta con 1 correcta, ≥ 3 opciones, `porQue` en cada distractor, retroalimentación, errorComun y DBA**, matemática recalculada.
+1. **Auditoría estática** (`auditar_clase.py`, ~22 comprobaciones): idioma, viewport, peso ≤ 3 MB, sin recursos externos, sin `asset://` sin resolver, sin imágenes > 150 KB, elementos obligatorios, **funciones críticas una sola vez**, **sello estricto**, `localStorage` solo en `almacen()`, reducir movimiento, capas FX sin bloquear toques, **sin marcas ni personajes de terceros**, ids únicos, empieza en intro y termina en final, **nunca > 2 slides seguidas del mismo tipo**, DBA declarado, **cada pregunta con 1 correcta, ≥ 3 opciones, `porQue` en cada distractor, retroalimentación, errorComun y DBA**, matemática recalculada.
 2. **Verificación matemática** (`verificar_matematica.py`): recalcula con aritmética exacta cada pregunta con `calc`, comprueba que la correcta vale el resultado y que **ningún distractor equivale** (0,5 = 0,50).
 3. **Pruebas con clics reales** (`prueba_clase_e2e.js`, T10–T22): recorrido respondiendo **todo mal** y **todo bien**, rescate, retroalimentación, doble toque, nota en vivo y reintento con 2 oportunidades (la nota oficial nunca baja), primera apertura en cero (sesión sin sello / de otra semana / de otro grupo se ignoran), retomar en la misma pregunta, index v2, aviso de fallo de guardado, generadores (400 semillas × generador), `onclick` existentes, efectos, accesibilidad en **todos** los slides, razón de bloqueo en **todos** los slides.
 4. **Mutaciones** (`prueba_de_mutaciones.py`, opcional pero obligatoria al cambiar el motor): rompe la clase a propósito de 12 maneras y exige que alguna prueba falle en cada una (si una avería «sobrevive», esa prueba no protege nada).

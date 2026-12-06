@@ -1,6 +1,6 @@
 # Catálogo visual del banco de imágenes
 
-547 imágenes usables (de 858 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
+551 imágenes usables (de 862 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
 
 **Cómo usarlas en una clase:** `"imagen": "asset://ID", "alt": "…el alt del catálogo…"`. Buscar por contenido: `python3 _herramientas/buscar_banco.py palabra --alt`.
 
@@ -24,7 +24,8 @@
 | [juego](catalogo/juego.md) | 37 | Acierto; Bandera de cuadros blanca y negra de m; Bloqueado… |
 | [juego/aria](catalogo/juego--aria.md) | 4 | ARIA celebrando, versión ligera (150 p; ARIA con pulgar arriba, versión ligera; ARIA pensando, versión ligera (150 px)… |
 | [juego/efectos](catalogo/juego--efectos.md) | 4 | Franja de 6 nubes (1600×170) para el p; Hoja de 6 cuadros (3×2, 150×148 c/u): ; Hoja de 6 cuadros (3×2, 200×171 c/u): … |
-| [juego/fondos-tema](catalogo/juego--fondos-tema.md) | 6 | Silueta de montañas para el borde infe… |
+| [juego/fondos-tema](catalogo/juego--fondos-tema.md) | 9 | Silueta de montañas para el borde infe… |
+| [juego/gemas](catalogo/juego--gemas.md) | 1 | Tira de 8 gemas (48×48 c/u): roja, got… |
 | [juego/hud](catalogo/juego--hud.md) | 2 | Esquina roja agrietada (vidas bajas): ; Marco de barra de progreso con shurike… |
 | [juego/poderes](catalogo/juego--poderes.md) | 8 | Poder: cohete (logro «Todos los juegos; Poder: corona dorada (logro «Nota de o; Poder: flor de hielo (logro «Sin perde… |
 | [matematicas/base10](catalogo/matematicas--base10.md) | 4 | Bloque de base 10: centena (placa de 1; Bloque de base 10: decena (barra de 10; Bloque de base 10: millar (cubo de 100… |

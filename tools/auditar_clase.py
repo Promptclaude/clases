@@ -17,7 +17,7 @@ def main():
     chk(re.search(r'<html[^>]+lang="es', html), 'html lang="es"', 'Falta <html lang="es">')
     chk('name="viewport"' in html, 'meta viewport', 'Falta <meta name="viewport">')
     chk(re.search(r'<title>[^<]{5,}</title>', html), 'título', 'Falta <title>')
-    peso = os.path.getsize(ruta) / 1e6; chk(peso <= 1.5, f'peso {peso:.2f} MB ≤ 1,5 MB', f'La clase pesa {peso:.2f} MB (máx. 1,5)')
+    peso = os.path.getsize(ruta) / 1e6; chk(peso <= 3, f'peso {peso:.2f} MB ≤ 3 MB', f'La clase pesa {peso:.2f} MB (máx. 3)')
     chk('asset://' not in html, 'sin asset:// sin resolver', 'Quedan tokens asset:// sin empaquetar')
     ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', html); chk(not ext, 'sin recursos externos (funciona sin internet)', f'Recursos externos: {ext[:3]}')
     imgs = [len(b) * 3 // 4 for b in re.findall(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]{100,})', html)]
@@ -55,7 +55,7 @@ def main():
             chk('dba' in D['meta'] and len(D['meta']['dba']) > 10, 'DBA declarado', 'Falta meta.dba')
             if 'cofres' in D['meta']:
                 cf = D['meta']['cofres']; chk(isinstance(cf, list) and len(cf) == 5 and all(isinstance(c, dict) and 1 <= len(str(c.get('icono', ''))) <= 8 and 1 <= len(str(c.get('nombre', ''))) <= 32 for c in cf), 'meta.cofres válido (5 cofres con icono y nombre)', 'meta.cofres debe tener exactamente 5 cofres {icono, nombre} (icono ≤ 8 caracteres, nombre ≤ 32)')
-            if 'tema' in D['meta']: chk(D['meta']['tema'] in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto'), 'meta.tema válido', 'meta.tema debe ser espacio, oceano, bosque, volcan, dulce o desierto')
+            if 'tema' in D['meta']: chk(D['meta']['tema'] in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche'), 'meta.tema válido', 'meta.tema debe ser espacio, oceano, bosque, volcan, dulce, desierto, hielo, tormenta o noche')
             if 'historia' in D['meta']:
                 h = D['meta']['historia']; chk(isinstance(h, list) and 1 <= len(h) <= 3 and all(isinstance(x, str) and 3 <= len(x.strip()) <= 180 for x in h), 'meta.historia válida', 'meta.historia debe ser un arreglo de 1 a 3 textos de 3 a 180 caracteres')
             for s_ in D['slides']:

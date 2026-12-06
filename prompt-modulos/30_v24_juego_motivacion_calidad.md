@@ -90,7 +90,7 @@ Para un archivo existente: **no se regenera el contenido**. Se aplican, en este 
 
 ## 🔴 PRIORIDAD 48 · ALTA — QUE FUNCIONE EN LOS EQUIPOS REALES DEL LABORATORIO
 
-1. **Probar en pantalla pequeña (360 px) y en equipo lento:** un solo HTML < 1,5 MB sin imágenes pesadas; animaciones con `transform`/`opacity`; sin librerías externas obligatorias.
+1. **Probar en pantalla pequeña (360 px) y en equipo lento:** un solo HTML < 3 MB sin imágenes pesadas; animaciones con `transform`/`opacity`; sin librerías externas obligatorias.
 2. **Sonido siempre opcional** (hay botón 🔊/🔇; todo mensaje importante también es texto).
 3. **Nunca depender solo del color** (✅/❌ con ícono y texto) y contraste mínimo 4,5:1; objetivos táctiles ≥ 44 px.
 4. **Lectura en voz alta** de enunciados con la voz del navegador (botón 🔈) para estudiantes con dificultades lectoras.
@@ -99,7 +99,7 @@ Para un archivo existente: **no se regenera el contenido**. Se aplican, en este 
 
 **Checklist:**
 ```
-[ ] Probada a 360 px; HTML < 1,5 MB; sin dependencias externas obligatorias
+[ ] Probada a 360 px; HTML < 3 MB; sin dependencias externas obligatorias
 [ ] Sonido opcional; nada importante vive solo en audio ni solo en color
 [ ] Botón de lectura en voz alta; objetivos táctiles ≥ 44 px; contraste ≥ 4,5:1
 [ ] Funciona sin internet

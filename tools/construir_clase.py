@@ -10,10 +10,10 @@ import argparse, json, os, re, subprocess, sys
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('plantilla'); ap.add_argument('-o', '--salida', required=True)
     ap.add_argument('--datos'); ap.add_argument('--datos-de', help='clase ya construida de la que se toman los datos (para pasarla al motor nuevo)'); ap.add_argument('--motor-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plantilla', 'motor'))
-    ap.add_argument('--assets', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'banco-imagenes')); ap.add_argument('--presupuesto-mb', default='1.5')
+    ap.add_argument('--assets', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'banco-imagenes')); ap.add_argument('--presupuesto-mb', default='2.5')
     a = ap.parse_args()
     t = open(a.plantilla, encoding='utf8').read()
-    for marca, f in (('/*@@V23@@*/', 'v23_snippets.js'), ('/*@@FX@@*/', 'juego_fx_snippets.js'), ('/*@@V27@@*/', 'v27_actividades_snippets.js'), ('/*@@V28@@*/', 'v28_juegos_snippets.js'), ('/*@@V29@@*/', 'v29_mapa_y_celebracion_snippets.js'), ('/*@@V31@@*/', 'v31_detective_snippets.js'), ('/*@@V32@@*/', 'v32_tabla_snippets.js'), ('/*@@V33@@*/', 'v33_editor_snippets.js'), ('/*@@V34@@*/', 'v34_aula_snippets.js'), ('/*@@V35@@*/', 'v35_incentivos_snippets.js'), ('/*@@V36@@*/', 'v36_visual_snippets.js'), ('/*@@V37@@*/', 'v37_modo_juego_snippets.js'), ('/*@@V38@@*/', 'v38_aventura_snippets.js'), ('/*@@V39@@*/', 'v39_poderes_snippets.js'), ('/*@@V40@@*/', 'v40_mundo_vivo_snippets.js'), ('/*@@V41@@*/', 'v41_sin_conexion_hud_snippets.js')):
+    for marca, f in (('/*@@V23@@*/', 'v23_snippets.js'), ('/*@@FX@@*/', 'juego_fx_snippets.js'), ('/*@@V27@@*/', 'v27_actividades_snippets.js'), ('/*@@V28@@*/', 'v28_juegos_snippets.js'), ('/*@@V29@@*/', 'v29_mapa_y_celebracion_snippets.js'), ('/*@@V31@@*/', 'v31_detective_snippets.js'), ('/*@@V32@@*/', 'v32_tabla_snippets.js'), ('/*@@V33@@*/', 'v33_editor_snippets.js'), ('/*@@V34@@*/', 'v34_aula_snippets.js'), ('/*@@V35@@*/', 'v35_incentivos_snippets.js'), ('/*@@V36@@*/', 'v36_visual_snippets.js'), ('/*@@V37@@*/', 'v37_modo_juego_snippets.js'), ('/*@@V38@@*/', 'v38_aventura_snippets.js'), ('/*@@V39@@*/', 'v39_poderes_snippets.js'), ('/*@@V40@@*/', 'v40_mundo_vivo_snippets.js'), ('/*@@V41@@*/', 'v41_sin_conexion_hud_snippets.js'), ('/*@@V42@@*/', 'v42_gemas_snippets.js')):
         assert marca in t, 'falta la marca ' + marca
         t = t.replace(marca, open(os.path.join(a.motor_dir, f), encoding='utf8').read())
     if a.datos_de:
@@ -34,7 +34,7 @@ def main():
         tags = f'<script src="{base}aula-sync.js"></script>\n<script src="{base}aula-config.js{v}"></script>\n<script src="{base}aula-contexto.js{v}"></script>\n'
         t = t.replace('<head>', '<head>\n' + tags, 1)
     # Fondo ilustrado del tema (motor 37): solo se incrusta el de ESTA clase; sin meta.tema no hay fondo
-    TEMAS_FONDO = ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto')
+    TEMAS_FONDO = ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche')
     t = t.replace("'asset://fondo-tema'", ("'asset://fondo-" + meta['tema'] + "'") if meta.get('tema') in TEMAS_FONDO else "''")
     tmp = a.salida + '.tmp.html'; open(tmp, 'w', encoding='utf8').write(t)
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'empaquetar_assets.py'), tmp, '-o', a.salida, '--assets', a.assets, '--presupuesto-mb', a.presupuesto_mb], capture_output=True, text=True)

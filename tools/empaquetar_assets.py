@@ -10,7 +10,7 @@ Modos:
   --modo ruta                   reemplaza por una ruta relativa al archivo (hay que publicar la carpeta junto a la clase).
 Controles de calidad (la herramienta falla si no se cumplen):
   · todo asset:// debe existir en el manifiesto  → salida 2
-  · el peso total de lo incrustado no puede pasar --presupuesto-mb (por defecto 1.5)  → salida 1
+  · el peso total de lo incrustado no puede pasar --presupuesto-mb (por defecto 2.5)  → salida 1
   · avisa de imágenes base64 grandes que NO vienen del pack (se recomienda pasarlas al pack)
 Uso:  python3 tools/empaquetar_assets.py clase.html -o clase_final.html [--assets banco-imagenes] [--modo inline|ruta]
 """
@@ -23,7 +23,7 @@ def main():
     ap.add_argument('--assets', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'banco-imagenes'))
     ap.add_argument('--modo', choices=['inline', 'ruta'], default='inline')
     ap.add_argument('--prefijo-ruta', default='../banco-imagenes/')
-    ap.add_argument('--presupuesto-mb', type=float, default=1.5)
+    ap.add_argument('--presupuesto-mb', type=float, default=2.5)
     ap.add_argument('--calidad', type=int, default=85)
     a = ap.parse_args()
 

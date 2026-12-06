@@ -156,7 +156,7 @@ Tu parte al escribir la clase:
 ### 5-F. Aspecto visual: cintas de etapa y tema de color (lo pinta el motor)
 
 - **Cada slide lleva sola una cinta de color con su etapa:** 🧠 Aprende (`info`), 🤝 Lo hacemos juntos (`tf`, `fill`), 💪 Ahora tú, 🎮 ¡A jugar!, 🧪 Comprueba (`quiz`), ✍️ Explica con tus palabras (`abierta`), 🏆 Reto final. Así el estudiante ve en qué parte del ciclo va (§5-A) y la clase no se siente como una sola pantalla repetida. **No la escribas**: cámbiala solo cuando el tipo no cuente la historia, con `etapa` en la slide (`mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso`, `final`). Ejemplos: el `tf` del inicio → `calienta`; el `fill` de repaso mezclado → `repaso`; el `tf` de caza-errores → `comprueba`.
-- **Tema de color por clase (`meta.tema`):** `espacio`, `oceano`, `bosque`, `volcan`, `dulce` o `desierto`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
+- **Tema de color por clase (`meta.tema`):** `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
 - La mascota ARIA sale sola en la introducción y la ayuda «Cómo se juega» se pliega sola después de la primera vez de cada tipo. En celular conviene que el contenido importante quepa sin tanto desplazamiento: **frases cortas y pocas actividades por slide**.
 
 ### 5-D. Preguntas y contenido
@@ -182,7 +182,7 @@ Tu parte al escribir la clase:
 - El aspecto lo pinta el motor; tú solo eliges `meta.tema` y, si hace falta, `etapa` (§5-F).
 - Tarjetas, opciones y zonas de respuesta claras, con texto oscuro y contraste legible.
 - Usa contexto de Cúcuta y Norte de Santander cuando aporte al concepto, sin forzarlo.
-- Peso del archivo ≤ 1,5 MB; sin recursos externos.
+- Peso del archivo ≤ 3 MB; sin recursos externos.
 
 ## 6. Imágenes
 
@@ -564,7 +564,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 - Cada slide lleva un `id` único (`r01`, `r02`… en orden; los ejemplos también usan `m01`…). Cada pregunta lleva `id` único dentro de su quiz (`q1`, `q2`… y en el reto final `e1`, `e2`…).
 - `meta.claseId`: con `meta.aula: true` es el nombre del archivo sin `.html`, p. ej. `semana6_tec4_p4` (`semana<N>_<mat|tec><grado>_p<período>`). `meta.materia`: `Aritmética` o `Tecnología e Informática`. `meta.grado`: 4 o 5. `meta.dba`: texto que empieza por «DBA: ».
 - `meta.cofres` y `meta.premio` son **opcionales** (monedas y cofres, núcleo §5-E): `cofres` son **exactamente 5** `{"icono": "🛒", "nombre": "Carrito de compras"}` con el tema de la clase, de menos a más valioso (icono ≤ 8 caracteres, nombre ≤ 32); `premio` es un texto de 3 a 80 caracteres con un premio real que da el docente.
-- `meta.tema` (opcional): `espacio`, `oceano`, `bosque`, `volcan`, `dulce` o `desierto` (núcleo §5-F). En cualquier slide, `etapa` (opcional) cambia la cinta de color automática: `mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso` o `final`.
+- `meta.tema` (opcional): `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche` (núcleo §5-F). En cualquier slide, `etapa` (opcional) cambia la cinta de color automática: `mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso` o `final`.
 - `meta.historia` (opcional): hasta 3 textos de ≤180 caracteres (módulo 46): ARIA avisa del problema del tema · el Rey del Caos presume · qué hacer + «¿Aceptas?».
 - `meta.aula: true` conecta la clase al Aula. `meta.aulaVersion` es solo un número (fecha `AAAAMMDD`) que obliga al navegador a recargar los scripts del Aula: copia el de la clase más reciente y no lo inventes; cámbialo solo si el docente avisa que actualizó esos scripts. Si no tienes una clase de referencia, pregúntalo.
 - Preguntas (`quiz` y `evalFinal`): `nivel` ∈ `recordar` · `comprender` · `aplicar` · `analizar`. Una sola opción con `"correcta": true`; **toda opción incorrecta lleva `porQue`**. `calc` es `null` cuando no hay operación; con operación va `{"expr": "3.4+2.15", "resultado": "5,55"}` (decimales con coma o punto) y la puerta lo recalcula.
@@ -794,7 +794,7 @@ El motor pinta solo: **cinemática de misión** de 3 paneles al empezar (ARIA av
 
 ## 🔴 PRIORIDAD 70 · PODERES (v41)
 
-El motor pinta estallidos, «¡NIVEL SUPERADO!», logros, nubes, esquinas de peligro, ARIA reactiva y música: no los crees ni los escribas en `final`. Íconos: `poder-hielo|iman|cohete|rayo|meteoro|corona|puno|gravedad`.
+El motor pinta estallidos, «¡NIVEL SUPERADO!», logros, nubes, esquinas de peligro, ARIA reactiva y música: no los crees ni escribas en `final`. Íconos: `poder-hielo|iman|cohete|rayo|meteoro|corona|gravedad`.
 
 ---
 

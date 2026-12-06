@@ -136,7 +136,7 @@ Toda imagen se pide como `asset://id` (ver 56). **Prohibido** pegar imágenes en
 ## 🔴 PRIORIDAD 56 · ABSOLUTA — PIPELINE DEL PACK DE IMÁGENES REUTILIZABLE
 
 **Carpeta:** `banco-imagenes/` con `banco.json` (manifiesto: categoría, tags, calidad, estado), `personajes/`, `interfaz/`, `premios/`, `juego/`, `escenarios/`, `tematicos/` y las categorías nuevas que se agreguen. Los 46 ids del pack original (`aria-hola`, `estrella`…) siguen existiendo en el banco. **Se referencia por id** (`asset://aria-hola`); nunca por ruta a mano.
-**Herramientas** (`tools/`): `extraer_imagenes_de_clase.py` (saca las imágenes base64 de una clase vieja), `limpiar_recortes.py` (recorta, quita halos, quita fragmentos vecinos y **detecta recortes cortados**), `empaquetar_assets.py` (mete en la clase solo los `asset://` usados; falla si el peso pasa de 1,5 MB o si un id no existe).
+**Herramientas** (`tools/`): `extraer_imagenes_de_clase.py` (saca las imágenes base64 de una clase vieja), `limpiar_recortes.py` (recorta, quita halos, quita fragmentos vecinos y **detecta recortes cortados**), `empaquetar_assets.py` (mete en la clase solo los `asset://` usados; falla si el peso pasa de 3 MB o si un id no existe).
 
 **Flujo para subir un pack nuevo:**
 1. Dejar las imágenes en `assets-entrada/`.
@@ -146,12 +146,12 @@ Toda imagen se pide como `asset://id` (ver 56). **Prohibido** pegar imágenes en
 
 **Criterios para que una imagen entre al pack (todas):** fondo transparente real · el sujeto **no toca ningún borde** · sin halo blanco/sucio · lado mayor ≥ 256 px · un sujeto (más elementos pegados como estrellas o globo) · **sin personajes ni marcas de terceros** (50.1) · nombre en minúsculas con guiones, en español (`aria-hola`, `medalla-oro`).
 **Reglas de uso:** el kit (SVG) escala sin perder calidad y pesa 1–3 KB: se prefiere sobre un PNG; las ilustraciones grandes solo en WebP; los textos nunca van «quemados».
-**Ley de peso:** HTML final ≤ **1,5 MB** (antes las clases pesaban 4–9 MB por imágenes incrustadas repetidas).
+**Ley de peso:** HTML final ≤ **3 MB** (antes las clases pesaban 4–9 MB por imágenes incrustadas repetidas).
 
 **Checklist:**
 ```
 [ ] Toda imagen nueva pasó limpiar_recortes.py y los 7 criterios; las cortadas no se usan
-[ ] Todas las imágenes de la clase son asset://id y la clase se entrega con empaquetar_assets.py (≤ 1,5 MB)
+[ ] Todas las imágenes de la clase son asset://id y la clase se entrega con empaquetar_assets.py (≤ 3 MB)
 [ ] El manifiesto tiene uso y tags completos para cada asset nuevo
 ```
 
@@ -161,7 +161,7 @@ Toda imagen se pide como `asset://id` (ver 56). **Prohibido** pegar imágenes en
 | # | Criterio | |
 |---|---|---|
 | 1 | Cero personajes/marcas de terceros (50.1) | |
-| 2 | Imágenes solo `asset://`; HTML ≤ 1,5 MB (50.3, 56) | |
+| 2 | Imágenes solo `asset://`; HTML ≤ 3 MB (50.3, 56) | |
 | 3 | Efectos no bloquean ni tocan la nota; reduce-motion y sin sonido probados (52, T16) | |
 | 4 | Intro 3 tiempos, saltable, con «Presiona para empezar» (51) | |
 | 5 | Cada slide: protagonista visual + ARIA/compañero + ≤ 60 palabras (50.2) | |

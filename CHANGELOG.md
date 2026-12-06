@@ -2,6 +2,15 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v42 — Temas por bioma, gemas del Mundo 7 y nuevo tope de peso
+- **Qué trae** (`plantilla/motor/v42_gemas_snippets.js`, `MOTOR_VERSION = '42.0'`):
+  - **3 temas nuevos** con los fondos por bioma del juego: `hielo` (copos), `tormenta` (gotas) y `noche` (luciérnagas), con paleta propia. Ya los aceptan el constructor, el auditor y el prompt (`meta.tema`: 9 opciones).
+  - **Gemas del Mundo 7 en el mapa de la misión:** cada paso completado es una gema distinta (8 que se repiten); la recién ganada da un salto (no con «reducir movimiento»).
+  - **Banco:** +4 imágenes (`fondo-hielo`, `fondo-tormenta`, `fondo-noche`, `gemas-mundo7`).
+- **Nuevo tope de peso: 3 MB por clase** (antes 1,5 MB): el auditor acepta hasta 3 MB y el presupuesto de lo incrustado sube a 2,5 MB. Decisión de Luis: una clase gamificada con buenos gráficos vale ese peso. Textos del prompt y de los módulos 30–32 actualizados.
+- **Pruebas:** `pruebas/prueba_temas.py` (temas nuevos) y T42 en el e2e. Prompt armado ≈26.997 tokens.
+- **Pendiente:** sprites sueltos del Mundo 7 (objetos, efectos de desaparición) y más biomas (`selva`).
+
 ## v41 — Sin conexión de verdad + HUD animado
 - **Qué trae** (`sw.js` en la raíz, `plantilla/motor/v41_sin_conexion_hud_snippets.js`, `MOTOR_VERSION = '41.0'`):
   - **Service worker** (`sw.js`): publicada en un sitio web, cada clase se guarda sola para abrirse sin internet (HTML «red primero», imágenes «caché primero», máx. 30 archivos). La ruta se deduce para clases dentro de `/plantilla/` o se indica con `<meta name="clase-sw">`. Abierta como archivo (`file://`) no hace nada.

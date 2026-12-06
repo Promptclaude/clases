@@ -16,7 +16,10 @@ const V37_CLIMA = {   // partícula por tema: color y forma (todo con CSS, sin i
   bosque:   { color: '#e9ff7a', forma: 'luz',      n: 14 },
   volcan:   { color: '#ff9a3c', forma: 'brasa',    n: 16 },
   dulce:    { color: '#ffd1f0', forma: 'confeti',  n: 14 },
-  desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 }
+  desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 },
+  hielo:    { color: '#eaf8ff', forma: 'copo',     n: 18 },
+  tormenta: { color: '#a9b8ff', forma: 'gota',     n: 18 },
+  noche:    { color: '#fff3a8', forma: 'luz',      n: 14 }
 };
 const V37_FONDO = 'asset://fondo-tema';   // construir_clase.py lo cambia por el fondo del tema de ESTA clase (o '' si no hay tema)
 const V37_AVATARES = [   // miniaturas del banco (personajes/avatares): el estudiante elige su compañero y lo lleva en la tarjeta
@@ -74,6 +77,7 @@ let v37Av = -1, v37AvImg = null, v37RachaMax = 0, v37Listo = false, v37Racha_n =
     '#v37-clima i.brasa{border-radius:50%;box-shadow:0 0 8px 2px var(--c);top:auto;bottom:-6vh;animation-name:v37sube}' +
     '#v37-clima i.confeti{border-radius:3px;animation-name:v37cae}' +
     '#v37-clima i.arena{border-radius:50%;animation-name:v37viento;top:var(--y)}' +
+    '#v37-clima i.copo{border-radius:50%;box-shadow:0 0 5px var(--c);animation-name:v37cae}#v37-clima i.gota{border-radius:50% 50% 50% 50%/65% 65% 35% 35%;opacity:.7;animation-name:v37cae}' +
     '@keyframes v37cae{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}90%{opacity:.6}100%{opacity:0;transform:translateY(108vh) rotate(300deg)}}' +
     '@keyframes v37sube{0%{opacity:0;transform:translateY(0) translateX(0)}15%{opacity:.7}100%{opacity:0;transform:translateY(-108vh) translateX(var(--w))}}' +
     '@keyframes v37titila{0%,100%{opacity:.1;top:var(--y)}50%{opacity:.9;top:var(--y)}}' +

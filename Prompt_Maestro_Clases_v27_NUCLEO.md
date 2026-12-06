@@ -156,7 +156,7 @@ Tu parte al escribir la clase:
 ### 5-F. Aspecto visual: cintas de etapa y tema de color (lo pinta el motor)
 
 - **Cada slide lleva sola una cinta de color con su etapa:** 🧠 Aprende (`info`), 🤝 Lo hacemos juntos (`tf`, `fill`), 💪 Ahora tú, 🎮 ¡A jugar!, 🧪 Comprueba (`quiz`), ✍️ Explica con tus palabras (`abierta`), 🏆 Reto final. Así el estudiante ve en qué parte del ciclo va (§5-A) y la clase no se siente como una sola pantalla repetida. **No la escribas**: cámbiala solo cuando el tipo no cuente la historia, con `etapa` en la slide (`mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso`, `final`). Ejemplos: el `tf` del inicio → `calienta`; el `fill` de repaso mezclado → `repaso`; el `tf` de caza-errores → `comprueba`.
-- **Tema de color por clase (`meta.tema`):** `espacio`, `oceano`, `bosque`, `volcan`, `dulce` o `desierto`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
+- **Tema de color por clase (`meta.tema`):** `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
 - La mascota ARIA sale sola en la introducción y la ayuda «Cómo se juega» se pliega sola después de la primera vez de cada tipo. En celular conviene que el contenido importante quepa sin tanto desplazamiento: **frases cortas y pocas actividades por slide**.
 
 ### 5-D. Preguntas y contenido
@@ -182,7 +182,7 @@ Tu parte al escribir la clase:
 - El aspecto lo pinta el motor; tú solo eliges `meta.tema` y, si hace falta, `etapa` (§5-F).
 - Tarjetas, opciones y zonas de respuesta claras, con texto oscuro y contraste legible.
 - Usa contexto de Cúcuta y Norte de Santander cuando aporte al concepto, sin forzarlo.
-- Peso del archivo ≤ 1,5 MB; sin recursos externos.
+- Peso del archivo ≤ 3 MB; sin recursos externos.
 
 ## 6. Imágenes
 

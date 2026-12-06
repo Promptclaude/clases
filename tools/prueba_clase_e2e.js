@@ -252,7 +252,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
     ok(w.document.title.includes(M.titulo.slice(0, 20)), 'la pestaña del navegador dice «' + w.document.title + '»');
     const ruta = () => qa(w, '#v29-ruta .n'); ok(ruta().length === SL0.length, 'el mapa de misión tiene un nodo por slide (' + ruta().length + ')');
     ok(ruta().filter(x => x.classList.contains('ya')).length === 1, 'exactamente un nodo marca dónde estás');
-    API.irA(3); ok(ruta().filter(x => x.classList.contains('ok')).length === 3 && ruta()[3].classList.contains('ya'), 'al avanzar: 3 nodos ✔ y el 4.º resaltado');
+    API.irA(3); ok(ruta().filter(x => x.classList.contains('ok')).length === 3 && ruta()[3].classList.contains('ya'), 'al avanzar: 3 nodos completados (gema) y el 4.º resaltado');
     ok(!!q(w, '#v29-ruta[aria-label]') && ruta().every(x => x.getAttribute('aria-hidden') === 'true'), 'el mapa es accesible (un solo aria-label, nodos decorativos)');
     const iF = SL0.findIndex(x => x.type === 'final'); API.irA(iF);
     ok(!!q(w, '[data-test=celebracion]') && !!q(w, '[data-test=medalla]'), 'la pantalla final muestra celebración y medalla');
@@ -497,7 +497,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '41.0', 'el módulo v38 está dentro de la clase y el motor es 41.0 (incluye v39, v40 y v41)');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '42.0', 'el módulo v38 está dentro de la clase y el motor es 42.0 (incluye v39 a v42)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));
@@ -589,6 +589,15 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   { const w = abrir({ est: 'v41c', test: { swFalso: true } }).window; await sleep(40); ok(w.navigator.serviceWorker.registrados.length === 0, 'si no se sabe dónde está sw.js, no registra nada (y no estorba)'); w.close(); }
   { const w = abrir({ est: 'v41d' }).window, A = w.CLASE_API; await recorrer(w, 'mal'); A.irA(iFinal); clic(q(w, '[data-test=reintentar]')); clic(q(w, '[data-test=confirmar-reintento]')); A.irA(iQuiz[0]);
     ok(!!q(w, '#vidas-hud.v41-ultima'), 'con 1 oportunidad restante en el quiz, la última late'); A.irA(iFinal); ok(!q(w, '#vidas-hud.v41-ultima'), 'fuera del quiz deja de latir'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+
+  T('T42 · Gemas del Mundo 7: cada paso completado del mapa es una gema distinta (solo presentación)');
+  { const w = abrir({ est: 'v42a' }).window, A = w.CLASE_API, d = w.document; const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/\.v42-g/.test(estilos) && /data:image\//.test(estilos.split('.v42-g{')[1].slice(0, 200)), 'el módulo v42 está dentro de la clase y las gemas van incrustadas');
+    const nodos = () => qa(w, '#v29-ruta .n'); ok(nodos().every(n => !n.querySelector('.v42-g')), 'al empezar no hay gemas: todavía no se ha completado nada');
+    A.irA(3); const okn = nodos().filter(n => n.classList.contains('ok')); ok(okn.length === 3 && okn.every(n => n.querySelectorAll('.v42-g').length === 1), 'al avanzar 3 pasos hay 3 gemas, una por nodo');
+    const posG = okn.map(n => n.querySelector('.v42-g').style.backgroundPosition); ok(new Set(posG).size === 3 && /^-?0px/.test(posG[0]) && /^-20px/.test(posG[1]) && /^-40px/.test(posG[2]), 'cada paso muestra una gema distinta (' + posG.join(' | ') + ')');
+    ok(okn[2].classList.contains('nueva') && !okn[0].classList.contains('nueva'), 'solo la gema recién ganada da el salto de alegría'); ok(nodos()[3].classList.contains('ya') && !nodos()[3].querySelector('.v42-g'), 'el paso actual sigue resaltado y sin gema'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+  { const w = abrir({ est: 'v42b', test: { sinMovimiento: true } }).window; w.CLASE_API.irA(3); ok(qa(w, '#v29-ruta .n.nueva').length === 0 && qa(w, '#v29-ruta .v42-g').length === 3, 'con «reducir movimiento» hay gemas pero sin salto'); w.close(); }
 
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });
