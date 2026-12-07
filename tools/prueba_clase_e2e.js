@@ -497,7 +497,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '42.0', 'el módulo v38 está dentro de la clase y el motor es 42.0 (incluye v39 a v42)');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '43.0', 'el módulo v38 está dentro de la clase y el motor es 43.0 (incluye v39 a v43)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));
@@ -598,6 +598,17 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
     const posG = okn.map(n => n.querySelector('.v42-g').style.backgroundPosition); ok(new Set(posG).size === 3 && /^-?0px/.test(posG[0]) && /^-20px/.test(posG[1]) && /^-40px/.test(posG[2]), 'cada paso muestra una gema distinta (' + posG.join(' | ') + ')');
     ok(okn[2].classList.contains('nueva') && !okn[0].classList.contains('nueva'), 'solo la gema recién ganada da el salto de alegría'); ok(nodos()[3].classList.contains('ya') && !nodos()[3].querySelector('.v42-g'), 'el paso actual sigue resaltado y sin gema'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
   { const w = abrir({ est: 'v42b', test: { sinMovimiento: true } }).window; w.CLASE_API.irA(3); ok(qa(w, '#v29-ruta .n.nueva').length === 0 && qa(w, '#v29-ruta .v42-g').length === 3, 'con «reducir movimiento» hay gemas pero sin salto'); w.close(); }
+
+  T('T43 · Tesoros y fiesta: cofres con sprite, anillo en el mapa, fuegos y pétalos en el banner (solo presentación)');
+  { const w = abrir({ est: 'v43a' }).window, A = w.CLASE_API, d = w.document; const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/\.v43-fiesta/.test(estilos) && /#v35-cofre \.c\.ab\{font-size:0/.test(estilos), 'el módulo v43 está dentro de la clase');
+    ok(/data:image\//.test(estilos.split('#v35-cofre .c.ab{font-size:0')[1].slice(0, 200)) && /data:image\//.test(estilos.split('.n.ya::before{')[1].slice(0, 200)), 'el cofre y el anillo van incrustados (sin internet)');
+    ok(!q(w, '[data-test=fiesta]'), 'sin terminar la clase no hay fiesta'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+  { const w = abrir({ est: 'v43b' }).window; await recorrer(w, 'bien'); const f = q(w, '[data-test=fiesta]'), nb = q(w, '[data-test=nivel-superado]');
+    ok(!!f && nb.contains(f) && f.getAttribute('aria-hidden') === 'true', 'al superar el nivel hay fiesta dentro del banner (decorativa)'); ok(qa(w, '.v43-fiesta .pe').length === 7, 'caen 7 pétalos');
+    ok(w.CLASE_API.notaOficial() >= 4.5 ? !!q(w, '[data-test=fuegos]') : !q(w, '[data-test=fuegos]'), 'los fuegos salen solo con nota 4,5 o más (nota ' + w.CLASE_API.notaOficial().toFixed(1) + ')'); ok(qa(w, '[data-test=fiesta]').length === 1 && qa(w, '[data-test=nivel-superado]').length === 1, 'nunca se duplica'); ok(w.CLASE_API.ERRORES.length === 0, 'cero errores de JavaScript en la final'); w.close(); }
+  { const w = abrir({ est: 'v43c', test: { sinMovimiento: true } }).window; await recorrer(w, 'bien'); ok(!!q(w, '[data-test=fiesta]') && qa(w, '.v43-fiesta .pe').length === 0, 'con «reducir movimiento» hay fuegos quietos pero no pétalos'); w.close(); }
+  { const w = abrir({ est: 'v43d' }).window; await recorrer(w, 'mal'); const nb = q(w, '[data-test=nivel-superado]'); ok(nb && (nb.dataset.logrado === '1') === !!q(w, '[data-test=fiesta]'), 'sin superar el nivel no hay fiesta: el banner es honesto'); w.close(); }
 
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });

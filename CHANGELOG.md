@@ -2,6 +2,16 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v43 — Tesoros y fiesta (sprites del Mundo 7)
+- **Qué trae** (`plantilla/motor/v43_tesoros_fiesta_snippets.js`, `MOTOR_VERSION = '43.0'`):
+  - **Cofres de práctica abiertos** con el cofre dorado con rubí del juego (el texto sigue disponible para lectores de pantalla).
+  - **Anillo dorado que late** alrededor del paso actual del mapa de la misión.
+  - **Fiesta en el banner «NIVEL SUPERADO»:** 7 pétalos que caen al superar el nivel y **fuegos artificiales** con nota 4,5 o más. Sin superar el nivel no hay fiesta (el banner es honesto).
+  - Con «reducir movimiento» o modo ahorro: fuegos quietos, sin pétalos, anillo sin latido.
+- **Banco:** +4 imágenes (`fx-fuegos-artificiales`, `fx-petalos`, `hud-seleccion-anillo`, `tesoro-cofre-rubi`; 3–24 KB). Clases entre 1,23 y 1,43 MB (tope 3 MB).
+- **Pruebas:** T43 en el e2e. Solo presentación: no toca nota, avance ni lo guardado.
+- **Pendiente:** objetos del Mundo 7 (escudo de cristal, reloj de arena, poción) como recompensas, efectos de desaparición y bioma `selva`.
+
 ## v42 — Temas por bioma, gemas del Mundo 7 y nuevo tope de peso
 - **Qué trae** (`plantilla/motor/v42_gemas_snippets.js`, `MOTOR_VERSION = '42.0'`):
   - **3 temas nuevos** con los fondos por bioma del juego: `hielo` (copos), `tormenta` (gotas) y `noche` (luciérnagas), con paleta propia. Ya los aceptan el constructor, el auditor y el prompt (`meta.tema`: 9 opciones).

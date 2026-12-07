@@ -1,6 +1,6 @@
 # Catálogo visual del banco de imágenes
 
-551 imágenes usables (de 862 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
+555 imágenes usables (de 866 registradas). Haz clic en un tema para ver miniaturas, qué contiene cada una y su texto alternativo (`alt`).
 
 **Cómo usarlas en una clase:** `"imagen": "asset://ID", "alt": "…el alt del catálogo…"`. Buscar por contenido: `python3 _herramientas/buscar_banco.py palabra --alt`.
 
@@ -23,11 +23,12 @@
 | [interfaz/portada](catalogo/interfaz--portada.md) | 5 | Cohete rojo y blanco despegando con es; Emblema: escudo azul con un cohete y u; Planeta naranja con anillo y estrellas… |
 | [juego](catalogo/juego.md) | 37 | Acierto; Bandera de cuadros blanca y negra de m; Bloqueado… |
 | [juego/aria](catalogo/juego--aria.md) | 4 | ARIA celebrando, versión ligera (150 p; ARIA con pulgar arriba, versión ligera; ARIA pensando, versión ligera (150 px)… |
-| [juego/efectos](catalogo/juego--efectos.md) | 4 | Franja de 6 nubes (1600×170) para el p; Hoja de 6 cuadros (3×2, 150×148 c/u): ; Hoja de 6 cuadros (3×2, 200×171 c/u): … |
+| [juego/efectos](catalogo/juego--efectos.md) | 6 | Franja de 6 nubes (1600×170) para el p; Fuegos artificiales de colores: fiesta; Hoja de 6 cuadros (3×2, 150×148 c/u): … |
 | [juego/fondos-tema](catalogo/juego--fondos-tema.md) | 9 | Silueta de montañas para el borde infe… |
 | [juego/gemas](catalogo/juego--gemas.md) | 1 | Tira de 8 gemas (48×48 c/u): roja, got… |
-| [juego/hud](catalogo/juego--hud.md) | 2 | Esquina roja agrietada (vidas bajas): ; Marco de barra de progreso con shurike… |
+| [juego/hud](catalogo/juego--hud.md) | 3 | Esquina roja agrietada (vidas bajas): ; Marco de barra de progreso con shurike; Marco dorado de selección: resalta el … |
 | [juego/poderes](catalogo/juego--poderes.md) | 8 | Poder: cohete (logro «Todos los juegos; Poder: corona dorada (logro «Nota de o; Poder: flor de hielo (logro «Sin perde… |
+| [juego/tesoros](catalogo/juego--tesoros.md) | 1 | Cofre dorado con rubí: ícono de los co… |
 | [matematicas/base10](catalogo/matematicas--base10.md) | 4 | Bloque de base 10: centena (placa de 1; Bloque de base 10: decena (barra de 10; Bloque de base 10: millar (cubo de 100… |
 | [matematicas/dinero](catalogo/matematicas--dinero.md) | 7 | Billete genérico de 10000 (ilustración; Billete genérico de 2000 (ilustración ; Billete genérico de 5000 (ilustración … |
 | [matematicas/fracciones](catalogo/matematicas--fracciones.md) | 44 | Barra con 1/10 pintado; Barra con 1/2 pintado; Barra con 1/3 pintado… |

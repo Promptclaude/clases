@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generado": "2026-11-03",
- "total": 862,
+ "total": 866,
  "campos": {
   "estado": "aprobada | por_revisar | especifica | descartada",
   "calidad": "1-5 (resolución+nitidez)",
@@ -28281,6 +28281,98 @@
    "tiene_texto": false,
    "texto": "",
    "origen": "arte propio del juego Ninja Multiplicación (assets/nivel7/gemas/*.png), reducido y reunido en una tira",
+   "estado": "aprobada",
+   "calidad": 5,
+   "usada_en": []
+  },
+  {
+   "id": "fx-fuegos-artificiales",
+   "archivo": "juego/fx-fuegos-artificiales.webp",
+   "svg": "",
+   "categoria": "juego",
+   "subcategoria": "efectos",
+   "uso": "Fuegos artificiales de colores: fiesta de la pantalla final con nota alta (motor v43)",
+   "tags": [
+    "fuegos",
+    "fiesta",
+    "celebracion",
+    "final"
+   ],
+   "ancho": 200,
+   "alto": 193,
+   "transparente": true,
+   "tiene_texto": false,
+   "texto": "",
+   "origen": "arte propio del juego Ninja Multiplicación (assets/nivel7/feedback/fuegos_artificiales.png), recortado y reducido",
+   "estado": "aprobada",
+   "calidad": 5,
+   "usada_en": []
+  },
+  {
+   "id": "fx-petalos",
+   "archivo": "juego/fx-petalos.webp",
+   "svg": "",
+   "categoria": "juego",
+   "subcategoria": "efectos",
+   "uso": "Pétalos rosados que caen: celebración suave de la pantalla final (motor v43)",
+   "tags": [
+    "petalos",
+    "sakura",
+    "celebracion",
+    "final"
+   ],
+   "ancho": 120,
+   "alto": 112,
+   "transparente": true,
+   "tiene_texto": false,
+   "texto": "",
+   "origen": "arte propio del juego Ninja Multiplicación (assets/nivel7/feedback/petalos.png), recortado y reducido",
+   "estado": "aprobada",
+   "calidad": 5,
+   "usada_en": []
+  },
+  {
+   "id": "hud-seleccion-anillo",
+   "archivo": "juego/hud-seleccion-anillo.webp",
+   "svg": "",
+   "categoria": "juego",
+   "subcategoria": "hud",
+   "uso": "Marco dorado de selección: resalta el paso actual del mapa de la misión (motor v43)",
+   "tags": [
+    "anillo",
+    "seleccion",
+    "mapa",
+    "hud"
+   ],
+   "ancho": 72,
+   "alto": 71,
+   "transparente": true,
+   "tiene_texto": false,
+   "texto": "",
+   "origen": "arte propio del juego Ninja Multiplicación (assets/nivel7/feedback/seleccion_anillo.png), recortado y reducido",
+   "estado": "aprobada",
+   "calidad": 5,
+   "usada_en": []
+  },
+  {
+   "id": "tesoro-cofre-rubi",
+   "archivo": "juego/tesoro-cofre-rubi.webp",
+   "svg": "",
+   "categoria": "juego",
+   "subcategoria": "tesoros",
+   "uso": "Cofre dorado con rubí: ícono de los cofres de práctica abiertos (motor v43)",
+   "tags": [
+    "cofre",
+    "tesoro",
+    "recompensa",
+    "monedas"
+   ],
+   "ancho": 72,
+   "alto": 67,
+   "transparente": true,
+   "tiene_texto": false,
+   "texto": "",
+   "origen": "arte propio del juego Ninja Multiplicación (assets/nivel7/objetos/obj_c_cofre_dorado_rubi.png), recortado y reducido",
    "estado": "aprobada",
    "calidad": 5,
    "usada_en": []
