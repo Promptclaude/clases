@@ -7,7 +7,7 @@
 - **`tools/subir_version.py`:** sube motor, sellos de los ejemplos, `package.json` y regenera el prompt en un solo paso. **`tools/actualizar_clases.py`:** reconstruye las clases desactualizadas (`--revisar` solo informa).
 - **Cada clase** lleva `<meta name="generator" content="Prompt Maestro de Clases X.Y">`.
 - **Pruebas:** `pruebas/prueba_version.py` (versión única, sello, rechazo de prompt viejo) y el flujo de CI de la rama `ci-pruebas` ya fusionado (`.github/workflows/pruebas.yml`, `requirements.txt`) con comprobaciones de prompt, módulo 44 y clases al día.
-- **Módulos 30–32** renombrados por tema (sin `v24`/`v25`/`v26` en el nombre). Ramas `limpieza-contradicciones` y `mejoras-v38` archivadas como etiquetas `archivo/…` (recuperables con `git checkout archivo/NOMBRE`).
+- **Módulos 30–32** renombrados por tema (sin `v24`/`v25`/`v26` en el nombre). Ramas `limpieza-contradicciones` y `mejoras-v38` archivadas como etiquetas `archivo-…` (recuperables con `git checkout archivo-NOMBRE`).
 
 ## Limpieza de versiones (para que nadie cree clases con un prompt viejo)
 - **Una sola versión visible:** el prompt lleva estampada la versión del motor (hoy **43.0**) en su primera línea y en el bloque `LECTURA:` que Claude debe mostrar al empezar; si muestra otro número, es una copia vieja.
