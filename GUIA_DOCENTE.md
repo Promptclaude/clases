@@ -12,13 +12,13 @@ Abre un chat nuevo con Claude y **pega el contenido completo** como primer mensa
 La primera respuesta de Claude debe empezar con un bloque de 4 líneas:
 
 ```
-LECTURA: núcleo ✔ · módulos incluidos: 33 … 44 · tarjeta final ✔
+LECTURA: versión 43.0 · núcleo ✔ · módulos incluidos: 33 … 47 · tarjeta final ✔
 Tipos de slide disponibles: …
 Reglas críticas que más pesan en esta clase: …
 Datos que me faltan: …
 ```
 
-- Debe nombrar los módulos 33 a 44 y la lista de tipos. Si dice que el prompt llegó **cortado**, pégalo de nuevo.
+- Debe decir **«versión 43.0»** (la que figura en la primera línea de `prompt_armado.md`), nombrar los módulos 33 a 47 y dar la lista de tipos. Si dice otra versión, es una copia vieja: descarga `prompt_armado.md` de nuevo. Si dice que el prompt llegó **cortado**, pégalo de nuevo.
 - Si no aparece el bloque, escribe: «Empieza con el bloque LECTURA».
 
 ## 4. Pide la clase

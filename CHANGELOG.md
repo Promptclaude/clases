@@ -2,6 +2,13 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## Limpieza de versiones (para que nadie cree clases con un prompt viejo)
+- **Una sola versión visible:** el prompt lleva estampada la versión del motor (hoy **43.0**) en su primera línea y en el bloque `LECTURA:` que Claude debe mostrar al empezar; si muestra otro número, es una copia vieja.
+- **Eliminados** `Prompt_Maestro_Clases_v26_COMPLETO.md` (644 KB, el prompt viejo que el README llamaba «vigente») y `MIGRACION_v26_a_v27.md` (la migración ya está hecha). Siguen en el historial de git.
+- **El núcleo del prompt** pasó de `Prompt_Maestro_Clases_v27_NUCLEO.md` a `prompt-modulos/00_nucleo.md` (ya no es una «propuesta»).
+- **README y guía docente** corregidos: dicen cuál es el único prompt vigente, dan el enlace directo al archivo y explican qué hacer si el asistente lee una copia guardada. `package.json` alineado con el motor (43.0.0).
+- Ramas ya fusionadas en `main` eliminadas del remoto.
+
 ## v43 — Tesoros y fiesta (sprites del Mundo 7)
 - **Qué trae** (`plantilla/motor/v43_tesoros_fiesta_snippets.js`, `MOTOR_VERSION = '43.0'`):
   - **Cofres de práctica abiertos** con el cofre dorado con rubí del juego (el texto sigue disponible para lectores de pantalla).

@@ -21,7 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generar_referencia_datos import MODULO_DE_TIPO as POR_TIPO, BASICOS   # una sola fuente de verdad
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NUCLEO = os.path.join(RAIZ, 'Prompt_Maestro_Clases_v27_NUCLEO.md')
+NUCLEO = os.path.join(RAIZ, 'prompt-modulos', '00_nucleo.md')
+MOTOR_SRC = os.path.join(RAIZ, 'plantilla', 'clase_referencia.src.html')   # de aquí sale la versión que se estampa en el prompt
 MODULOS = os.path.join(RAIZ, 'prompt-modulos')
 SIEMPRE = {33, 35, 36, 37, 42, 44, 45, 46, 47}  # banco, ritmo, mapa/final, flujo con imágenes, Aula, formato de datos, modo juego, aventura
 RANGO_CLASE = range(33, 48)
@@ -55,6 +56,8 @@ def main():
     if not os.path.exists(NUCLEO):
         print('✗ Falta', NUCLEO); return 1
     nucleo = open(NUCLEO, encoding='utf-8').read()
+    version = re.search(r"MOTOR_VERSION = '([0-9.]+)'", open(MOTOR_SRC, encoding='utf-8').read()).group(1)
+    nucleo = nucleo.replace('{{VERSION}}', version)   # una sola fuente de verdad: la versión del motor
     m = re.search(r'<!--TARJETA_INICIO-->.*?<!--TARJETA_FIN-->', nucleo, re.S)
     if not m:
         print('✗ El núcleo no tiene la tarjeta de reglas críticas (marcas TARJETA_INICIO/FIN)'); return 1

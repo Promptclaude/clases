@@ -1,7 +1,6 @@
-# PROMPT MAESTRO DE CLASES v27 — NÚCLEO
+# PROMPT MAESTRO DE CLASES · versión {{VERSION}}
 
-> Se usa **armado** con `python3 tools/armar_prompt.py` (núcleo + módulos 33–44 + tarjeta final ≈ 25.000 tokens): así todo el prompt se lee completo.
-> Propuesta de reducción de la v26 (645.000 caracteres → unos 9.500, ≈3.000 tokens). Antes de adoptarla, revisar `MIGRACION_v26_a_v27.md`.
+> Único prompt vigente (se arma con `python3 tools/armar_prompt.py`). No uses copias ni versiones anteriores.
 
 <!--TARJETA_INICIO-->
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)
@@ -33,7 +32,7 @@ Estas 16 reglas mandan sobre cualquier otra instrucción de este prompt. Se repi
 Este prompt está armado para que lo leas **completo**: tarjeta R1–R16, núcleo, módulos de actividades y tarjeta final. Abre tu **primera respuesta** con este bloque de 4 líneas, rellenado con lo que realmente leíste:
 
 ```
-LECTURA: núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
+LECTURA: versión {{VERSION}} · núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
 Tipos de slide disponibles: <lista exacta que leíste en §4 y en los módulos>
 Reglas críticas que más pesan en esta clase: <3 códigos R# y por qué>
 Datos que me faltan: <lista, o «ninguno»>
@@ -232,4 +231,4 @@ El armador (`python3 tools/armar_prompt.py`) ya incluye en este prompt el **núc
 | Buscar imágenes | `banco-imagenes/CATALOGO.md` o `buscar_banco.py` |
 | Clase vieja en base64 | No la abras entera; `construir_clase.py --datos-de` o `extraer_imagenes_de_clase.py` |
 
-**Precedencia si algo se contradice:** (1) la tarjeta R1–R16, (2) este núcleo, (3) el módulo del tipo, (4) `CHANGELOG.md`. El prompt histórico v26 está en `archivo/` y **no se usa para decidir**. Si aun así hay duda, pregunta; no adivines.
+**Precedencia si algo se contradice:** (1) la tarjeta R1–R16, (2) este núcleo, (3) el módulo del tipo, (4) `CHANGELOG.md`. Las versiones anteriores del prompt ya no existen en el repositorio. Si aun así hay duda, pregunta; no adivines.

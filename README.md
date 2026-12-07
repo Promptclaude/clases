@@ -2,6 +2,13 @@
 
 Clases gamificadas en HTML para primaria (Aritmética y Tecnología e Informática, 4.° y 5.°), generadas con Claude a partir de un prompt, un motor ya probado y un banco de imágenes.
 
+## ▶ ¿Vas a crear una clase? Usa SOLO este archivo
+**[`prompt_armado.md`](prompt_armado.md)** es el único prompt vigente (versión **43.0**: la primera línea del archivo lo dice).
+- Enlace directo (para abrirlo o pegarlo): https://raw.githubusercontent.com/Promptclaude/clases/main/prompt_armado.md
+- Al recibirlo, la primera respuesta de Claude debe empezar con `LECTURA: versión 43.0 · …`. Si dice otra versión (v21, v26, 38…), **no es este prompt: no sigas**.
+- Paso a paso para el docente: `GUIA_DOCENTE.md`.
+- Si tu asistente no puede abrir GitHub (la lectura automática a veces trae una copia guardada y vieja), **descarga `prompt_armado.md` y súbelo como archivo adjunto**, o pega su texto.
+
 ## Inicio rápido
 ```
 # Docente: no necesitas comandos para pedir una clase → lee GUIA_DOCENTE.md y copia prompt_armado.md
@@ -17,23 +24,24 @@ npm test                         # todas las pruebas del repositorio (≈7 min)
 El formato exacto de `datos.json` está en `prompt-modulos/44_formato_de_datos.md` (un ejemplo real por tipo de actividad).
 
 ## Versiones: qué es cada número
+Hay **una sola versión**: la del motor. El prompt la lleva estampada al armarse (`python3 tools/armar_prompt.py`).
 | Qué | Versión | Dónde se define |
 |---|---|---|
-| Motor de las clases | **38.0** | `MOTOR_VERSION` en `plantilla/clase_referencia.src.html` |
-| Prompt vigente | **v26** (+ revisión de coherencia v26.1 y módulos 33–43) | `Prompt_Maestro_Clases_v26_COMPLETO.md` |
-| Prompt propuesto | **v27 núcleo** (≈25.000 tokens armado) | `Prompt_Maestro_Clases_v27_NUCLEO.md` |
-| `package.json` | 26.0.0 | Solo identifica el paquete de pruebas; **no** es la versión del motor ni del prompt |
+| Motor de las clases | **43.0** | `MOTOR_VERSION` en `plantilla/clase_referencia.src.html` |
+| Prompt | **43.0** (igual que el motor, se estampa solo) | `prompt_armado.md`, armado desde `prompt-modulos/00_nucleo.md` + módulos 33–47 |
+| `package.json` | 43.0.0 | Se mantiene igual a la del motor |
+
+Las versiones anteriores del prompt (v21, v26, v27 propuesta) se eliminaron del repositorio a propósito, para que nadie cree clases con instrucciones ya mejoradas.
 
 ## Mapa del repositorio
 | Qué | Dónde |
 |---|---|
-| **Prompt vigente (v26 + módulo 33 del banco)** | `Prompt_Maestro_Clases_v26_COMPLETO.md` |
-| **Propuesta en revisión: núcleo v27** (≈3.000 tokens) y plan de migración | `Prompt_Maestro_Clases_v27_NUCLEO.md` · `MIGRACION_v26_a_v27.md` (aún no reemplaza al v26) |
+| **Prompt vigente** | `prompt_armado.md` (generado) · fuente: `prompt-modulos/00_nucleo.md` y módulos `prompt-modulos/33…47` |
 | **Motor de referencia** (se reutiliza, no se reescribe) | `plantilla/clase_referencia.src.html`, `plantilla/motor/` |
 | Ejemplo de otra materia solo con datos | `plantilla/ejemplos/` |
 | **Puerta de calidad** y demás herramientas | `tools/` (`puerta_de_calidad.py`, `construir_clase.py`, `auditar_clase.py`, `prueba_clase_e2e.js`, …) |
 | Pruebas del repositorio | `pruebas/` · `npm test` |
-| **Banco de imágenes y base de datos** (822 recursos registrados en `banco.json`; solo los de estado `aprobada` se usan en clases) | `banco-imagenes/` (ver su README, `banco.json` y `vistas-previas/`) · módulo `prompt-modulos/33_banco_imagenes.md` |
+| **Banco de imágenes y base de datos** (más de 850 recursos registrados en `banco.json`; solo los de estado `aprobada` se usan en clases) | `banco-imagenes/` (ver su README, `banco.json` y `vistas-previas/`) · módulo `prompt-modulos/33_banco_imagenes.md` |
 | **Actividades visuales tipo nivelación** (cuadrícula, recta, comparar, podio, abierta, cuaderno) | módulo `prompt-modulos/34_actividades_tipo_nivelacion.md` · ejemplo `plantilla/ejemplos/mat4_decimales.datos.json` · motor `plantilla/motor/v27_actividades_snippets.js` |
 | **Juegos de aplicación y ritmo de clase** (enlazar, ordenar, memoria, relámpago, sopa de letras, candado secreto) | módulo `prompt-modulos/35_juegos_y_ritmo_de_clase.md` · ejemplo `plantilla/ejemplos/tec4_juegos_hardware.datos.json` · motor `plantilla/motor/v28_juegos_snippets.js` |
 | **Mapa de misión y final de celebración** (medalla, estrellas, logros, insignia imprimible) | módulo `prompt-modulos/36_mapa_y_celebracion.md` · motor `plantilla/motor/v29_mapa_y_celebracion_snippets.js` |
@@ -48,7 +56,7 @@ El formato exacto de `datos.json` está en `prompt-modulos/44_formato_de_datos.m
 | **Modo juego** (clima por tema, racha 🔥, jefe final, modo ahorro, portal y chispas) | módulo `prompt-modulos/45_modo_juego.md` · motor `plantilla/motor/v37_modo_juego_snippets.js` · e2e T37 |
 | **Aventura** (cinemática con el Rey del Caos, jefe con cara, misión de repaso) | módulo `prompt-modulos/46_aventura.md` · motor `plantilla/motor/v38_aventura_snippets.js` · e2e T38 |
 | Módulos del prompt sueltos | `prompt-modulos/` |
-| Historial | `CHANGELOG.md` (versiones previas recuperables con `git checkout archivo-v24-v25`) |
+| Historial | `CHANGELOG.md` |
 
 ## Crear una clase
 1. Escribe `datos.json` (forma exacta en `prompt-modulos/44_formato_de_datos.md`; ejemplos completos en `plantilla/ejemplos/*.datos.json`).
