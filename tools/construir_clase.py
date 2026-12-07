@@ -19,14 +19,24 @@ def main():
     if a.datos_de:
         m = re.search(r'<script type="application/json" id="datos-clase">(.*?)</script>', open(a.datos_de, encoding='utf8').read(), re.S); assert m, 'esa clase no tiene bloque datos-clase'
         a.datos = a.salida + '.datos.tmp.json'; open(a.datos, 'w', encoding='utf8').write(m.group(1).replace('<\\/', '</'))
+    mv = re.search(r"MOTOR_VERSION = '([0-9.]+)'", t).group(1)   # versión del motor = versión del prompt
     if a.datos:
-        d = json.load(open(a.datos, encoding='utf8')); js = json.dumps(d, ensure_ascii=False, indent=1).replace('</', '<\\/')
+        d = json.load(open(a.datos, encoding='utf8'))
+        if a.datos_de:   # migración: la hace esta herramienta con el motor nuevo, así que ella estampa la versión actual
+            d.setdefault('meta', {})['promptVersion'] = mv
+        elif d.get('meta', {}).get('promptVersion') != mv:
+            vista = d.get('meta', {}).get('promptVersion', 'falta')
+            print(f"✗ SELLO DE VERSIÓN: meta.promptVersion = «{vista}», pero el motor y el prompt vigentes son {mv}.\n"
+                  f"  Esta clase se creó con un prompt anterior (o sin leerlo completo). No se construye.\n"
+                  f"  Usa prompt_armado.md versión {mv}: https://raw.githubusercontent.com/Promptclaude/clases/main/prompt_armado.md\n"
+                  f"  (Si solo quieres pasar una clase vieja al motor nuevo, usa --datos-de clase_vieja.html)"); sys.exit(3)
+        js = json.dumps(d, ensure_ascii=False, indent=1).replace('</', '<\\/')
         t, n = re.subn(r'(<script type="application/json" id="datos-clase">).*?(</script>)', lambda m: m.group(1) + '\n' + js + '\n' + m.group(2), t, count=1, flags=re.S); assert n == 1
     # La bienvenida y el título de la pestaña SIEMPRE salen de meta (antes quedaba fijo el de la clase de referencia)
     from html import escape
     mm = re.search(r'<script type="application/json" id="datos-clase">(.*?)</script>', t, re.S); meta = json.loads(mm.group(1).replace('<\\/', '</'))['meta']
     sub = f"{meta['materia']} {meta['grado']}° · Semana {meta['semana']}"
-    t = re.sub(r'<title>.*?</title>', lambda _: f"<title>{escape(meta['titulo'])} · {escape(sub)}</title>", t, count=1, flags=re.S)
+    t = re.sub(r'<title>.*?</title>', lambda _: f"<title>{escape(meta['titulo'])} · {escape(sub)}</title>\n<meta name=\"generator\" content=\"Prompt Maestro de Clases {mv}\">", t, count=1, flags=re.S)
     t = re.sub(r'(<div id="fx-intro"[^>]*>.*?)<h1>.*?</h1><p>.*?</p>', lambda m: m.group(1) + f"<h1>{escape(meta['titulo'])}</h1><p>{escape(sub)}</p>", t, count=1, flags=re.S)
     # Conexión con el Aula: con meta.aula=true se cargan los scripts del servidor como PRIMERAS etiquetas del <head> (aula-sync.js debe ir primero)
     if meta.get('aula'):

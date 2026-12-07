@@ -29,7 +29,8 @@
    }
   ],
   "premio": "Elige la canción con la que empezamos la próxima clase",
-  "tema": "desierto"
+  "tema": "desierto",
+  "promptVersion": "43.0"
  },
  "slides": [
   {

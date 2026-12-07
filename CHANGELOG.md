@@ -2,6 +2,13 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## Blindaje de versiones (el prompt viejo ya no puede producir una clase «aceptada»)
+- **Sello obligatorio `meta.promptVersion`:** `construir_clase.py` rechaza (código 3) un `datos.json` sin el sello o con otra versión, y el auditor lo exige. Con `--datos-de` (migrar una clase vieja) la herramienta estampa la versión vigente.
+- **`tools/subir_version.py`:** sube motor, sellos de los ejemplos, `package.json` y regenera el prompt en un solo paso. **`tools/actualizar_clases.py`:** reconstruye las clases desactualizadas (`--revisar` solo informa).
+- **Cada clase** lleva `<meta name="generator" content="Prompt Maestro de Clases X.Y">`.
+- **Pruebas:** `pruebas/prueba_version.py` (versión única, sello, rechazo de prompt viejo) y el flujo de CI de la rama `ci-pruebas` ya fusionado (`.github/workflows/pruebas.yml`, `requirements.txt`) con comprobaciones de prompt, módulo 44 y clases al día.
+- **Módulos 30–32** renombrados por tema (sin `v24`/`v25`/`v26` en el nombre). Ramas `limpieza-contradicciones` y `mejoras-v38` archivadas como etiquetas `archivo/…` (recuperables con `git checkout archivo/NOMBRE`).
+
 ## Limpieza de versiones (para que nadie cree clases con un prompt viejo)
 - **Una sola versión visible:** el prompt lleva estampada la versión del motor (hoy **43.0**) en su primera línea y en el bloque `LECTURA:` que Claude debe mostrar al empezar; si muestra otro número, es una copia vieja.
 - **Eliminados** `Prompt_Maestro_Clases_v26_COMPLETO.md` (644 KB, el prompt viejo que el README llamaba «vigente») y `MIGRACION_v26_a_v27.md` (la migración ya está hecha). Siguen en el historial de git.

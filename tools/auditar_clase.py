@@ -53,6 +53,8 @@ def main():
                 run = run + 1 if a['type'] == b['type'] else 1
                 if run > 2: E.append(f"Más de 2 slides seguidas del tipo {b['type']} (Prioridad 46)"); break
             chk('dba' in D['meta'] and len(D['meta']['dba']) > 10, 'DBA declarado', 'Falta meta.dba')
+            mvc = re.search(r"MOTOR_VERSION = '([0-9.]+)'", html); mvc = mvc.group(1) if mvc else '?'
+            chk(D['meta'].get('promptVersion') == mvc, f'sello de versión: la clase se hizo con el prompt {mvc}', f"Falta o no coincide meta.promptVersion con el motor {mvc} (clase hecha con un prompt anterior: usa prompt_armado.md vigente)")
             if 'cofres' in D['meta']:
                 cf = D['meta']['cofres']; chk(isinstance(cf, list) and len(cf) == 5 and all(isinstance(c, dict) and 1 <= len(str(c.get('icono', ''))) <= 8 and 1 <= len(str(c.get('nombre', ''))) <= 32 for c in cf), 'meta.cofres válido (5 cofres con icono y nombre)', 'meta.cofres debe tener exactamente 5 cofres {icono, nombre} (icono ≤ 8 caracteres, nombre ≤ 32)')
             if 'tema' in D['meta']: chk(D['meta']['tema'] in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche'), 'meta.tema válido', 'meta.tema debe ser espacio, oceano, bosque, volcan, dulce, desierto, hielo, tormenta o noche')

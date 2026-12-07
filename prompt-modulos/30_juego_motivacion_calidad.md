@@ -1,4 +1,4 @@
-# 30 · v24 — Que se sienta como un juego: motivación, aprendizaje real, calidad y adaptación de clases existentes
+# 30 · Que se sienta como un juego: motivación, aprendizaje real, calidad y adaptación de clases existentes
 
 > **Se lee en la Etapa 3.** Complementa el módulo 29 (sin bloqueos, nota en vivo, guardado). Objetivo: estudiantes de 4.º–5.º **contentos, motivados y aprendiendo de verdad**, con una clase que se siente como un juego digital **sin dejar de ser una clase**. Estas prioridades valen tanto para **clases nuevas** como para **adaptar las existentes** (44-F y 49).
 > **Regla de oro:** la diversión sirve al aprendizaje, nunca lo reemplaza. Si un efecto de juego distrae de la idea matemática, se quita.

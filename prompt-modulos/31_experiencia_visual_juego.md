@@ -1,4 +1,4 @@
-# 31 · v25 — Experiencia visual de videojuego: arte, intro, efectos, progresión, mascota y pack de imágenes reutilizable
+# 31 · Experiencia visual de videojuego: arte, intro, efectos, progresión, mascota y pack de imágenes reutilizable
 
 > **Se lee en la Etapa 3**, después de 29 y 30. Convierte las ideas del repositorio de clases estructuradas (Aula Gamificada: portal con mundos, liga, `aula-fx.js`, `aula-sync.js`, ARIA con 25 expresiones) en **normas obligatorias** para crear clases nuevas o adaptar las existentes.
 > **Regla de oro (manda sobre todo este módulo):** ningún efecto, imagen o mecánica de juego puede **bloquear** (39), **alterar la nota** (41), **ocultar qué hacer** (39-B) ni **superar el presupuesto de peso** (56). Si un efecto estorba, se quita.

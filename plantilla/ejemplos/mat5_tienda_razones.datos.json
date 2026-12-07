@@ -5,7 +5,8 @@
   "grado": 5,
   "materia": "Aritmética",
   "titulo": "La tienda de las razones",
-  "dba": "DBA: Interpreta y usa razones y proporcionalidad directa para resolver problemas de compra y reparto"
+  "dba": "DBA: Interpreta y usa razones y proporcionalidad directa para resolver problemas de compra y reparto",
+  "promptVersion": "43.0"
  },
  "slides": [
   {

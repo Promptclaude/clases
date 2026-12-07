@@ -72,6 +72,7 @@ Cada clase ya es un solo archivo con todo incrustado, así que funciona sin inte
 ## Si algo no funciona
 | Síntoma | Qué hacer |
 |---|---|
+| Al construir sale «SELLO DE VERSIÓN» | La clase se hizo con un prompt viejo: descarga `prompt_armado.md` de nuevo, pégalo en un chat nuevo y vuelve a pedir la clase |
 | Claude no muestra el bloque LECTURA | Pide «Empieza con el bloque LECTURA» o pega el prompt otra vez |
 | Usa un tipo de actividad que no existe | Pide que use solo los tipos de la lista que él mismo mostró |
 | No hay imagen para el tema | Es esperable: debe reportarla como «imagen faltante», no inventarla |

@@ -5,7 +5,8 @@
   "grado": 4,
   "materia": "Tecnología e Informática",
   "titulo": "Misión hardware: arma tu computador",
-  "dba": "DBA: Identifica las partes de un computador y explica para qué sirve cada una"
+  "dba": "DBA: Identifica las partes de un computador y explica para qué sirve cada una",
+  "promptVersion": "43.0"
  },
  "slides": [
   {

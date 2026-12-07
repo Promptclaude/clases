@@ -1,4 +1,4 @@
-# 32 · v26 — Sistema de calidad: motor de referencia, puerta de entrega, pedagogía y cero regresiones
+# 32 · Sistema de calidad: motor de referencia, puerta de entrega, pedagogía y cero regresiones
 
 > **Se lee en la Etapa 2**, antes de escribir una sola línea de una clase. **Manda sobre todo lo demás en cómo se construye una clase.**
 > **Verdad incómoda que este módulo asume:** ningún prompt, por largo que sea, garantiza «100 % sin errores»: una IA que reescribe el motor en cada clase vuelve a cometer errores distintos cada vez. Lo que sí se puede garantizar es **que nada se entregue sin pasar una puerta de calidad automática**, y que el motor (la parte que más falla) **se escriba una sola vez, se pruebe a fondo y se reutilice**. Eso es lo que impone este módulo.

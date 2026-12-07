@@ -33,6 +33,12 @@ Hay **una sola versión**: la del motor. El prompt la lleva estampada al armarse
 
 Las versiones anteriores del prompt (v21, v26, v27 propuesta) se eliminaron del repositorio a propósito, para que nadie cree clases con instrucciones ya mejoradas.
 
+## Que nada se quede en una versión vieja
+- **Sello obligatorio:** `datos.json` debe traer `meta.promptVersion` igual a la versión del prompt. Si falta o es otra, `construir_clase.py` **se niega a construir** y dice qué hacer (una clase hecha con un prompt anterior no pasa). El auditor lo revisa también.
+- **Una sola fuente de verdad:** `python3 tools/subir_version.py 44.0` cambia de una vez el motor, los ejemplos, `package.json` y el prompt armado.
+- **Clases ya hechas:** `python3 tools/actualizar_clases.py [CARPETA]` pasa las clases viejas al motor vigente (`--revisar` solo informa). Cada clase lleva `<meta name="generator" content="Prompt Maestro de Clases 43.0">` para ver su versión de un vistazo.
+- **Pruebas automáticas** (`.github/workflows/pruebas.yml`): en cada cambio comprueban que el prompt armado, el módulo 44, los ejemplos y las clases estén al día.
+
 ## Mapa del repositorio
 | Qué | Dónde |
 |---|---|

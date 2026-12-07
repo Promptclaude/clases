@@ -5,7 +5,8 @@
   "grado": 4,
   "materia": "Aritmética",
   "titulo": "Misión decimales: valor, orden y comparación",
-  "dba": "DBA: Interpreta, compara y ordena números decimales usando la recta numérica y el valor posicional"
+  "dba": "DBA: Interpreta, compara y ordena números decimales usando la recta numérica y el valor posicional",
+  "promptVersion": "43.0"
  },
  "slides": [
   {

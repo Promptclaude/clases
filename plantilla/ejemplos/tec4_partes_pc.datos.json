@@ -5,7 +5,8 @@
   "grado": 4,
   "materia": "Tecnología e Informática",
   "titulo": "Misión: las partes del computador",
-  "dba": "DBA: Reconoce y describe las partes de un computador y su función"
+  "dba": "DBA: Reconoce y describe las partes de un computador y su función",
+  "promptVersion": "43.0"
  },
  "slides": [
   {

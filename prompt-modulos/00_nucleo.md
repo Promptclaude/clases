@@ -1,6 +1,8 @@
 # PROMPT MAESTRO DE CLASES · versión {{VERSION}}
 
-> Único prompt vigente (se arma con `python3 tools/armar_prompt.py`). No uses copias ni versiones anteriores.
+> Único prompt vigente. No uses copias ni versiones anteriores.
+
+> `meta.promptVersion` = `{{VERSION}}` (exacto; si no, se rechaza).
 
 <!--TARJETA_INICIO-->
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)

@@ -1,6 +1,8 @@
 # PROMPT MAESTRO DE CLASES · versión 43.0
 
-> Único prompt vigente (se arma con `python3 tools/armar_prompt.py`). No uses copias ni versiones anteriores.
+> Único prompt vigente. No uses copias ni versiones anteriores.
+
+> `meta.promptVersion` = `43.0` (exacto; si no, se rechaza).
 
 <!--TARJETA_INICIO-->
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)
@@ -563,6 +565,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 - Cada slide lleva un `id` único (`r01`, `r02`… en orden; los ejemplos también usan `m01`…). Cada pregunta lleva `id` único dentro de su quiz (`q1`, `q2`… y en el reto final `e1`, `e2`…).
 - `meta.claseId`: con `meta.aula: true` es el nombre del archivo sin `.html`, p. ej. `semana6_tec4_p4` (`semana<N>_<mat|tec><grado>_p<período>`). `meta.materia`: `Aritmética` o `Tecnología e Informática`. `meta.grado`: 4 o 5. `meta.dba`: texto que empieza por «DBA: ».
 - `meta.cofres` y `meta.premio` son **opcionales** (monedas y cofres, núcleo §5-E): `cofres` son **exactamente 5** `{"icono": "🛒", "nombre": "Carrito de compras"}` con el tema de la clase, de menos a más valioso (icono ≤ 8 caracteres, nombre ≤ 32); `premio` es un texto de 3 a 80 caracteres con un premio real que da el docente.
+- `meta.promptVersion` (**OBLIGATORIO**): la versión de la 1.ª línea de este prompt; si falta o no coincide, se rechaza la clase.
 - `meta.tema` (opcional): `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche` (núcleo §5-F). En cualquier slide, `etapa` (opcional) cambia la cinta de color automática: `mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso` o `final`.
 - `meta.historia` (opcional): hasta 3 textos de ≤180 caracteres (módulo 46): ARIA avisa del problema del tema · el Rey del Caos presume · qué hacer + «¿Aceptas?».
 - `meta.aula: true` conecta la clase al Aula. `meta.aulaVersion` es solo un número (fecha `AAAAMMDD`) que obliga al navegador a recargar los scripts del Aula: copia el de la clase más reciente y no lo inventes; cámbialo solo si el docente avisa que actualizó esos scripts. Si no tienes una clase de referencia, pregúntalo.
@@ -575,7 +578,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 ## meta
 
 ```json
-{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
+{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "promptVersion": "43.0", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
 ```
 
 ## Un ejemplo por tipo de slide
