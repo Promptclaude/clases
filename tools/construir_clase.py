@@ -9,7 +9,7 @@ Uso:  python3 tools/construir_clase.py plantilla/clase_referencia.src.html -o cl
 import argparse, json, os, re, subprocess, sys
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('plantilla'); ap.add_argument('-o', '--salida', required=True)
-    ap.add_argument('--datos'); ap.add_argument('--datos-de', help='clase ya construida de la que se toman los datos (para pasarla al motor nuevo)'); ap.add_argument('--motor-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plantilla', 'motor'))
+    ap.add_argument('--datos'); ap.add_argument('--estampar', action='store_true', help='estampa meta.promptVersion con la versión vigente (lo usa actualizar_clases.py al migrar clases ya hechas)'); ap.add_argument('--titulo-de', help='conserva el <title> de esta clase ya publicada (por defecto, la de --datos-de)'); ap.add_argument('--datos-de', help='clase ya construida de la que se toman los datos (para pasarla al motor nuevo)'); ap.add_argument('--motor-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plantilla', 'motor'))
     ap.add_argument('--assets', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'banco-imagenes')); ap.add_argument('--presupuesto-mb', default='2.5')
     a = ap.parse_args()
     t = open(a.plantilla, encoding='utf8').read()
@@ -22,7 +22,7 @@ def main():
     mv = re.search(r"MOTOR_VERSION = '([0-9.]+)'", t).group(1)   # versión del motor = versión del prompt
     if a.datos:
         d = json.load(open(a.datos, encoding='utf8'))
-        if a.datos_de:   # migración: la hace esta herramienta con el motor nuevo, así que ella estampa la versión actual
+        if a.datos_de or a.estampar:   # migración: la hace esta herramienta con el motor nuevo, así que ella estampa la versión actual
             d.setdefault('meta', {})['promptVersion'] = mv
         elif d.get('meta', {}).get('promptVersion') != mv:
             vista = d.get('meta', {}).get('promptVersion', 'falta')
@@ -38,6 +38,10 @@ def main():
     sub = f"{meta['materia']} {meta['grado']}° · Semana {meta['semana']}"
     t = re.sub(r'<title>.*?</title>', lambda _: f"<title>{escape(meta['titulo'])} · {escape(sub)}</title>\n<meta name=\"generator\" content=\"Prompt Maestro de Clases {mv}\">", t, count=1, flags=re.S)
     t = re.sub(r'(<div id="fx-intro"[^>]*>.*?)<h1>.*?</h1><p>.*?</p>', lambda m: m.group(1) + f"<h1>{escape(meta['titulo'])}</h1><p>{escape(sub)}</p>", t, count=1, flags=re.S)
+    tf = a.titulo_de or a.datos_de   # el <title> que alguien ajustó a mano en una clase ya publicada se conserva al actualizarla
+    if tf:
+        mt = re.search(r'<title>(.*?)</title>', open(tf, encoding='utf8').read(), re.S)
+        if mt: t = re.sub(r'<title>.*?</title>', lambda _: '<title>' + mt.group(1) + '</title>', t, count=1, flags=re.S)
     # Conexión con el Aula: con meta.aula=true se cargan los scripts del servidor como PRIMERAS etiquetas del <head> (aula-sync.js debe ir primero)
     if meta.get('aula'):
         base = meta.get('aulaRecursos', '../../recursos/js/'); v = ('?v=' + str(meta['aulaVersion'])) if meta.get('aulaVersion') else ''

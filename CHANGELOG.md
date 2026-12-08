@@ -2,6 +2,14 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## Clases que se actualizan solas (sin cambiar la lección)
+- **`tools/actualizar_clases.py` v2:** reconstruye con los mismos datos, conserva el `<title>` publicado, exige `slides` y `claseId` idénticos, pasa auditor + prueba de humo y solo entonces reemplaza; si algo falla, la clase queda intacta y se informa el motivo. Opciones `--revisar`, `--mejoras`, `--informe ESTADO.md`. Distingue «formato antiguo» (clases `semanaN_…` sin datos) de índices y portadas.
+- **`tools/migraciones.py`:** migraciones obligatorias y mejoras opcionales a `meta` (hoy: tema visual automático si falta). Nunca tocan la lección.
+- **`tools/prueba_humo.js`:** recorre todas las slides de una clase en ~5 s sin errores de JavaScript. **`construir_clase.py`** gana `--estampar` y `--titulo-de`.
+- **`ci-clases/actualizar-clases.yml`:** flujo diario para el repo de clases alojadas (toma la última versión de este repo, actualiza, guarda `ESTADO_CLASES.md` y hace el commit).
+- **Auditor:** el título de pestaña acepta la convención «Semana N · Tema · Materia G° · Período P» además del título completo.
+- **Pruebas:** `pruebas/prueba_actualizador.py` (12 comprobaciones: lección idéntica, título conservado, rechazo seguro, formato antiguo, mejoras).
+
 ## Blindaje de versiones (el prompt viejo ya no puede producir una clase «aceptada»)
 - **Sello obligatorio `meta.promptVersion`:** `construir_clase.py` rechaza (código 3) un `datos.json` sin el sello o con otra versión, y el auditor lo exige. Con `--datos-de` (migrar una clase vieja) la herramienta estampa la versión vigente.
 - **`tools/subir_version.py`:** sube motor, sellos de los ejemplos, `package.json` y regenera el prompt en un solo paso. **`tools/actualizar_clases.py`:** reconstruye las clases desactualizadas (`--revisar` solo informa).

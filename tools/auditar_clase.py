@@ -75,7 +75,9 @@ def main():
             # Bienvenida y pestaña deben ser de ESTA clase (no de la plantilla) · Prioridad 67
             mi = re.search(r'<div id="fx-intro".*?<h1>(.*?)</h1>', html, re.S); ti = re.search(r'<title>(.*?)</title>', html, re.S)
             chk(bool(mi) and mi.group(1).replace('&amp;', '&').strip() == D['meta']['titulo'].strip(), '', f"La pantalla de bienvenida dice «{mi.group(1) if mi else '?'}» pero la clase se llama «{D['meta']['titulo']}» (reconstruir con construir_clase.py)")
-            chk(bool(ti) and D['meta']['titulo'].replace('&', '&amp;')[:25] in ti.group(1), '', f"El título de la pestaña ({ti.group(1) if ti else '?'}) no corresponde a la clase")
+            mt = D['meta']; tt = ti.group(1) if ti else ''   # vale el título completo o la convención del repo de clases: «Semana N · Tema · Materia G° · Período P»
+            conv = f"Semana {mt.get('semana')}" in tt and str(mt.get('materia', '?')).split()[0] in tt and f"{mt.get('grado')}°" in tt and 'Reino de los decimales' not in tt.replace(mt['titulo'], '')
+            chk(bool(ti) and (mt['titulo'].replace('&', '&amp;')[:25] in tt or conv), '', f"El título de la pestaña ({tt or '?'}) no corresponde a la clase")
             fin = [x for x in S if x['type'] == 'final']
             if fin and not fin[0].get('aprendiste'): A.append("La slide final no tiene «aprendiste» (3 logros): la pantalla de celebración queda sin «Lo que lograste hoy» (Prioridad 67)")
             elif fin: chk(1 <= len(fin[0]['aprendiste']) <= 4 and all(len(x.split()) <= 20 for x in fin[0]['aprendiste']), '', 'La slide final: «aprendiste» debe tener 1 a 4 logros de máximo 20 palabras')
