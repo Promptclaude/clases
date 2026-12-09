@@ -21,7 +21,7 @@ def main():
     chk('asset://' not in html, 'sin asset:// sin resolver', 'Quedan tokens asset:// sin empaquetar')
     ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', html); chk(not ext, 'sin recursos externos (funciona sin internet)', f'Recursos externos: {ext[:3]}')
     imgs = [len(b) * 3 // 4 for b in re.findall(r'data:image/[a-z+]+;base64,([A-Za-z0-9+/=]{100,})', html)]
-    chk(not imgs or max(imgs) <= 150_000, 'ninguna imagen > 150 KB', f'Imagen de {max(imgs)//1024} KB (máx. 150 KB)'); chk(len(set(imgs)) <= 12 or True, '', '')
+    chk(not imgs or max(imgs) <= 150_000, 'ninguna imagen > 150 KB', f'Imagen de {(max(imgs) if imgs else 0)//1024} KB (máx. 150 KB)'); chk(len(set(imgs)) <= 12 or True, '', '')
     for i in IDS: chk(f'id="{i}"' in html, '', f'Falta el elemento #{i}', True)
     OK.append('elementos obligatorios del HUD y la navegación') if all(f'id="{i}"' in html for i in IDS) else None
     js = '\n'.join(re.findall(r'<script>(.*?)</script>', html, re.S))

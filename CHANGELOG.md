@@ -5,10 +5,12 @@
 ## Clases que se actualizan solas (sin cambiar la lección)
 - **`tools/actualizar_clases.py` v2:** reconstruye con los mismos datos, conserva el `<title>` publicado, exige `slides` y `claseId` idénticos, pasa auditor + prueba de humo y solo entonces reemplaza; si algo falla, la clase queda intacta y se informa el motivo. Opciones `--revisar`, `--mejoras`, `--informe ESTADO.md`. Distingue «formato antiguo» (clases `semanaN_…` sin datos) de índices y portadas.
 - **`tools/migraciones.py`:** migraciones obligatorias y mejoras opcionales a `meta` (hoy: tema visual automático si falta). Nunca tocan la lección.
-- **`tools/prueba_humo.js`:** recorre todas las slides de una clase en ~5 s sin errores de JavaScript. **`construir_clase.py`** gana `--estampar` y `--titulo-de`.
+- **`tools/prueba_humo.js`:** recorre todas las slides de una clase en ~5 s sin errores de JavaScript. **`construir_clase.py`** gana `--estampar` y `--titulo-de`. `prueba_humo.js --externos` carga también los scripts del sitio.
 - **`ci-clases/actualizar-clases.yml`:** flujo diario para el repo de clases alojadas (toma la última versión de este repo, actualiza, guarda `ESTADO_CLASES.md` y hace el commit).
-- **Auditor:** el título de pestaña acepta la convención «Semana N · Tema · Materia G° · Período P» además del título completo.
-- **Pruebas:** `pruebas/prueba_actualizador.py` (12 comprobaciones: lección idéntica, título conservado, rechazo seguro, formato antiguo, mejoras).
+- **Conserva las piezas del sitio** que ya tenía cada clase (scripts del Aula `aula-sync/config/contexto`, minijuegos `aula-minijuego*.js`, estilo del Aula): las reinyecta donde estaban, con su `?v=` original, y verifica con ellas cargadas que no fallen con el motor nuevo. Se descubrió al probar con las clases reales del repo de clases: sin esto la reconstrucción las habría desconectado del Aula.
+- **El flujo diario** encadena, después de actualizar, `herramientas/optimizar_imagenes.py` y `herramientas/crear_manifiesto.py` del repo de clases (las clases quedan en ~0,25 MB y la lista de «Sin internet» al día).
+- **Auditor:** el título de pestaña acepta la convención «Semana N · Tema · Materia G° · Período P» además del título completo; ya no se cae con clases sin imágenes incrustadas.
+- **Pruebas:** `pruebas/prueba_actualizador.py` (16 comprobaciones: lección idéntica, título conservado, rechazo seguro, formato antiguo, mejoras, piezas del Aula/minijuegos conservadas).
 
 ## Blindaje de versiones (el prompt viejo ya no puede producir una clase «aceptada»)
 - **Sello obligatorio `meta.promptVersion`:** `construir_clase.py` rechaza (código 3) un `datos.json` sin el sello o con otra versión, y el auditor lo exige. Con `--datos-de` (migrar una clase vieja) la herramienta estampa la versión vigente.

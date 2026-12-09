@@ -63,6 +63,13 @@ jobs:
           python .creador/tools/actualizar_clases.py . $OPC --informe ESTADO_CLASES.md | tee actualizacion.log
           exit ${PIPESTATUS[0]}
 
+      - name: Aligerar imágenes y actualizar la lista de «Sin internet»
+        if: ${{ !inputs.solo_revisar }}
+        run: |
+          # Las clases reconstruidas traen sus imágenes dentro del HTML: el repo de clases las saca a archivos compartidos y regenera el manifiesto
+          if [ -f herramientas/optimizar_imagenes.py ]; then python herramientas/optimizar_imagenes.py; fi
+          if [ -f herramientas/crear_manifiesto.py ]; then python herramientas/crear_manifiesto.py; fi
+
       - name: Resumen en la pantalla de la ejecución
         if: always()
         run: |

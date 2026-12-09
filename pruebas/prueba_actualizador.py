@@ -37,6 +37,17 @@ with tempfile.TemporaryDirectory() as T:
     ok(open(f'{T}/p1/b.html', encoding='utf8').read() == antes['b'] and open(f'{T}/p1/semana3_antigua.html', encoding='utf8').read() == antes['semana3_antigua'] and open(f'{T}/p1/index_x.html', encoding='utf8').read() == antes['index_x'], 'la clase al día, la de formato antiguo y el índice no se tocan')
     ok('formato antiguo' in out and 'semana3_antigua' in out and 'index_x' not in out, 'una clase sin datos se marca «formato antiguo» (hay que recrearla) y los índices se ignoran')
     est = open(f'{T}/ESTADO.md', encoding='utf8').read(); ok('| `p1/a.html` |' in est and 'actualizada' in est and 'rechazada' in est and 'formato antiguo' in est, '--informe escribe la tabla de estado de todas las clases')
+    # E2) piezas del sitio (Aula, minijuegos, estilo): la reconstrucción no las puede perder
+    shutil.rmtree(f'{T}/p1'); os.makedirs(f'{T}/recursos/js', exist_ok=True)
+    for n in ('aula-sync', 'aula-config', 'aula-minijuego'): esc(f'{T}/recursos/js/{n}.js', 'window.__' + n.replace('-', '_') + ' = 1;')
+    H = viejo(BASE).replace('<head>', '<head>\n<script src="../recursos/js/aula-sync.js"></script>\n<script src="../recursos/js/aula-config.js?v=1"></script>', 1)
+    H = H.replace('</body>', '<script src="../recursos/js/aula-minijuego.js?v=2"></script>\n<link rel="stylesheet" href="../recursos/css/x.css">\n</body>', 1); esc(f'{T}/p1/h.html', H)
+    code, out = correr(T); h = open(f'{T}/p1/h.html', encoding='utf8').read()
+    ok(code == 0 and 'actualizada' in out and 'conserva: aula-sync.js, aula-config.js, aula-minijuego.js, x.css' in out, 'la reconstrucción conserva las piezas del sitio (Aula, minijuegos, estilo): ' + ([l for l in out.splitlines() if 'h.html' in l] or ['?'])[0].split('—')[-1].strip()[:80])
+    ok(h.index('aula-sync.js') < h.index('aula-config.js?v=1') < h.index('id="datos-clase"') < h.index('aula-minijuego.js?v=2'), 'quedan en su sitio y orden: Aula en la cabeza (sync primero), minijuegos después del motor, con su ?v= original')
+    ok(datos(h)['slides'] == d0['slides'] and "MOTOR_VERSION = '43.0'" in h, 'y aun así la lección no cambia y el motor es el vigente')
+    esc(f'{T}/recursos/js/aula-minijuego.js', 'if (window.CLASE_API && window.CLASE_API.MOTOR_VERSION === "43.0") throw new Error("el minijuego no es compatible con el motor 43");'); esc(f'{T}/p1/k.html', H.replace('?v=2', '?v=3'))
+    code, out = correr(T); ok(open(f'{T}/p1/k.html', encoding='utf8').read() == H.replace('?v=2', '?v=3') and 'rechazada' in out and 'minijuego no es compatible' in out, 'si un script del sitio falla con el motor nuevo, la clase se RECHAZA y queda intacta (motivo: ' + ([l for l in out.splitlines() if 'k.html' in l] or ['?'])[0].split('—')[-1].strip()[:70] + ')')
     # F) mejora automática: tema que falta
     shutil.rmtree(f'{T}/p1'); esc(f'{T}/q/f.html', viejo(BASE, quitar=('tema',)))
     code, out = correr(T, '--mejoras'); f = open(f'{T}/q/f.html', encoding='utf8').read()

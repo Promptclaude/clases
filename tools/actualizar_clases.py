@@ -14,8 +14,9 @@ Cómo protege cada clase (si algo falla, la clase original queda INTACTA y se in
   1. Reconstruye con el motor vigente a un archivo temporal usando los MISMOS datos (--datos); el <title> publicado se conserva.
   2. Comprueba que `slides` y `claseId` sean idénticos (la lección y el avance guardado de los estudiantes no cambian);
      en `meta` solo pueden cambiar el sello promptVersion y lo que declaren las migraciones/mejoras.
-  3. Corre el auditor (0 errores) y la prueba de humo (todas las slides se pintan sin errores de JavaScript).
-  4. Recién entonces reemplaza el archivo.
+  3. Conserva las piezas del sitio que la clase ya tenía (scripts del Aula, minijuegos, estilos): se reinyectan donde estaban.
+  4. Corre el auditor (0 errores) y la prueba de humo con esas piezas cargadas (todas las slides se pintan, sin errores nuevos).
+  5. Recién entonces reemplaza el archivo.
 Estados: al día · actualizada · rechazada (con motivo) · formato antiguo (clase `semanaN_…` sin bloque de datos: hay que recrearla con el prompt vigente) · ajena (índices, portadas…).
 Salida: 0 si todo bien · 1 si hay clases rechazadas (o desactualizadas con --revisar).
 """
@@ -29,6 +30,19 @@ def datos_de(html):
     if not m: return None
     try: return json.loads(m.group(1).replace('<\\/', '</'))
     except ValueError: return None
+RX_EXT = re.compile(r'<script\b[^>]*\bsrc="([^"]+)"[^>]*>\s*</script>|<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>', re.I)
+def clave(u): return u.split('?')[0].split('/')[-1]            # el archivo sin ruta ni ?v=… (la versión de caché la decide el repo de clases)
+def externos(html):
+    """Etiquetas externas (scripts y estilos del sitio: Aula, minijuegos…) con su zona: 'cabeza' (antes de los datos) o 'cola' (después del motor)."""
+    corte = html.find('id="datos-clase"'); return [(m.group(0), clave(m.group(1) or m.group(2)), 'cabeza' if m.start() < corte else 'cola') for m in RX_EXT.finditer(html)]
+def injertar(viejo, nuevo):
+    """Devuelve (html nuevo con las piezas del sitio que la reconstrucción habría perdido, lista de piezas conservadas)."""
+    ya = {c for _, c, _ in externos(nuevo)}; falta = [(tag, c, z) for tag, c, z in externos(viejo) if c not in ya]
+    cabeza = ''.join(tag + '\n' for tag, _, z in falta if z == 'cabeza'); cola = ''.join(tag + '\n' for tag, _, z in falta if z == 'cola')
+    if cabeza: nuevo = nuevo.replace('<head>', '<head>\n' + cabeza, 1)
+    if cola: nuevo = nuevo.replace('</body>', cola + '</body>', 1) if '</body>' in nuevo else nuevo + cola
+    return nuevo, [c for _, c, _ in falta]
+
 def tupla(v): return tuple(int(x) for x in v.split('.')) if v else None
 
 def reconstruir(src, f, datos, salida):
@@ -38,14 +52,23 @@ def reconstruir(src, f, datos, salida):
         return r.returncode == 0 and os.path.exists(salida), (r.stdout + r.stderr).strip().splitlines()[-1:] or ['sin detalle']
     finally: os.remove(pd)
 
-def verificar(salida, vigente):
+def humo(archivo, vigente=None):
+    cmd = ['node', os.path.join(RAIZ, 'tools', 'prueba_humo.js'), archivo, '--externos', '--json'] + (['--motor', vigente] if vigente else [])
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    try: return json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError): return {'ok': False, 'mensaje': 'la prueba de humo no respondió', 'errores': []}
+
+def verificar(salida, original, vigente):
     a = subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'auditar_clase.py'), salida], capture_output=True, text=True, timeout=120)
     m = re.search(r'(\d+) errores', a.stdout)
     if not m or int(m.group(1)) > 0:
-        malos = [l.strip() for l in a.stdout.splitlines() if re.match(r'\s*(✗|❌|ERROR)', l)] or [a.stdout.strip().splitlines()[-1] if a.stdout.strip() else 'sin salida']
-        return False, 'auditor: ' + malos[0][:140]
-    h = subprocess.run(['node', os.path.join(RAIZ, 'tools', 'prueba_humo.js'), salida, '--motor', vigente], capture_output=True, text=True, timeout=120)
-    if h.returncode: return False, 'prueba de humo: ' + (h.stdout.strip().splitlines() or ['falló'])[-1][:140]
+        malos = [l.strip() for l in a.stdout.splitlines() if re.match(r'\s*(✗|❌|ERROR)', l)] or [(a.stderr or a.stdout).strip().splitlines()[-1:] or ['sin salida']][0]
+        return False, 'auditor: ' + str(malos[0])[:140]
+    h = humo(salida, vigente)    # con los scripts del sitio (Aula, minijuegos) cargados desde el disco, junto a la clase
+    if not h['ok']: return False, 'prueba de humo: ' + h['mensaje'][:140]
+    if h['errores']:             # avisos de los scripts del sitio: solo cuentan los NUEVOS respecto a la clase original
+        extra = set(h['errores']) - set(humo(original)['errores'])
+        if extra: return False, 'los scripts del sitio fallan con el motor nuevo: ' + sorted(extra)[0][:120]
     return True, ''
 
 def main():
@@ -56,6 +79,7 @@ def main():
     base = os.path.abspath(args[0]) if args else RAIZ
     if args: archivos = sorted(glob.glob(os.path.join(base, '**', '*.html'), recursive=True))
     else: archivos = sorted(glob.glob(os.path.join(RAIZ, 'plantilla', 'ejemplos', '*.html'))) + [os.path.join(RAIZ, 'plantilla', 'clase_referencia.html')]
+    for resto in glob.glob(os.path.join(base, '**', '.actualizando_*.html'), recursive=True): os.remove(resto)   # restos de una ejecución interrumpida
     filas, hay_rechazo, hay_viejas = [], False, False
     for f in archivos:
         rel = os.path.relpath(f, base if args else RAIZ); html = open(f, encoding='utf8', errors='replace').read(); d0 = datos_de(html)
@@ -68,16 +92,23 @@ def main():
         if al_dia: filas.append((rel, v, vigente, 'al día', '')); continue
         hay_viejas = True
         if flag('--revisar'): filas.append((rel, v or 'anterior', vigente, 'desactualizada', '; '.join(cambios))); continue
-        with tempfile.TemporaryDirectory() as tmp:
-            salida = os.path.join(tmp, 'clase.html'); ok, det = reconstruir(src, f, d1, salida)
+        salida = os.path.join(os.path.dirname(f), '.actualizando_' + os.path.basename(f))   # junto a la clase: así sus rutas relativas (../../recursos/…) funcionan en la verificación
+        try:
+            ok, det = reconstruir(src, f, d1, salida)
             if not ok: filas.append((rel, v or 'anterior', v or '—', 'rechazada', 'no se pudo construir: ' + det[0][:140])); hay_rechazo = True; continue
-            n = datos_de(open(salida, encoding='utf8').read())
+            nuevo, conservadas = injertar(html, open(salida, encoding='utf8').read()); open(salida, 'w', encoding='utf8').write(nuevo)
+            n = datos_de(nuevo)
             if n['slides'] != d0['slides'] or n['meta'].get('claseId') != d0['meta'].get('claseId'):
                 filas.append((rel, v or 'anterior', v or '—', 'rechazada', 'la lección o el claseId habrían cambiado: no se toca')); hay_rechazo = True; continue
+            if {c for _, c, _ in externos(html)} - {c for _, c, _ in externos(nuevo)}:
+                filas.append((rel, v or 'anterior', v or '—', 'rechazada', 'se perdería una pieza del sitio (Aula, minijuegos…): no se toca')); hay_rechazo = True; continue
             if not flag('--sin-verificar'):
-                bien, motivo = verificar(salida, vigente)
+                bien, motivo = verificar(salida, f, vigente)
                 if not bien: filas.append((rel, v or 'anterior', v or '—', 'rechazada', motivo)); hay_rechazo = True; continue
-            shutil.copyfile(salida, f); filas.append((rel, v or 'anterior', vigente, 'actualizada', '; '.join(cambios)))
+            shutil.copyfile(salida, f)
+            filas.append((rel, v or 'anterior', vigente, 'actualizada', '; '.join(cambios + (['conserva: ' + ', '.join(conservadas)] if conservadas else []))))
+        finally:
+            if os.path.exists(salida): os.remove(salida)
     cnt = lambda e: sum(1 for x in filas if x[3] == e)
     print(f'Motor vigente: {vigente} · al día: {cnt("al día")} · actualizadas: {cnt("actualizada")} · desactualizadas: {cnt("desactualizada")} · rechazadas: {cnt("rechazada")} · formato antiguo: {cnt("formato antiguo")}')
     icono = {'al día': '✅', 'actualizada': '↻', 'desactualizada': '⚠', 'rechazada': '✗', 'formato antiguo': '📜'}
