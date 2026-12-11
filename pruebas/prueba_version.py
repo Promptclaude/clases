@@ -9,6 +9,7 @@ arm = leer('prompt_armado.md')
 ok(arm.startswith('# PROMPT MAESTRO DE CLASES · versión ' + mv), f'prompt_armado.md abre con «versión {mv}» (igual que el motor)')
 ok(f'LECTURA: versión {mv}' in arm and f'`meta.promptVersion` = `{mv}`' in arm, 'el prompt pide el bloque LECTURA con la versión y el sello meta.promptVersion exacto')
 ok(json.load(open(os.path.join(R, 'package.json')))['version'] == mv + '.0', f'package.json está en {mv}.0')
+ok(f'versión **{mv}**' in leer('README.md') and f'«versión {mv}»' in leer('GUIA_DOCENTE.md'), f'README y la guía docente nombran la versión {mv}')
 malos = [os.path.basename(f) for f in glob.glob(os.path.join(R, 'plantilla', 'ejemplos', '*.datos.json')) if json.load(open(f, encoding='utf8'))['meta'].get('promptVersion') != mv]
 ok(not malos, 'los ejemplos de datos llevan el sello de la versión vigente' + (f' (desfasados: {malos})' if malos else ''))
 ok(not [f for f in os.listdir(R) if re.match(r'(Prompt_Maestro|MIGRACION)', f)], 'no quedan prompts ni migraciones viejas en la raíz')

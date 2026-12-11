@@ -1,11 +1,11 @@
 {
   "name": "clases-aula-gamificada",
-  "version": "43.0.0",
+  "version": "44.0.0",
   "private": true,
   "description": "Prompt maestro vigente, motor de referencia, banco de imágenes y herramientas de calidad para las clases",
   "scripts": {
     "puerta": "python3 tools/puerta_de_calidad.py plantilla/clase_referencia.html",
-    "test": "node pruebas/prueba_v23_snippets.js && node pruebas/prueba_sw.js && python3 pruebas/prueba_version.py && python3 pruebas/prueba_actualizador.py && python3 tools/actualizar_clases.py --revisar && python3 pruebas/prueba_temas.py && node pruebas/prueba_juego_fx.js && python3 pruebas/prueba_auditor.py && node tools/prueba_clase_e2e.js plantilla/clase_referencia.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat4_decimales.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec4_juegos_hardware.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_pizzeria_fracciones.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec5_detectives_internet.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_tienda_razones.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec4_documento_formato_tablas.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_porcentajes_2h.html && python3 tools/prueba_de_mutaciones.py plantilla/clase_referencia.html && python3 pruebas/prueba_aula_integracion.py && node pruebas/prueba_servidor_abiertas.js && python3 pruebas/prueba_armar_prompt.py && python3 pruebas/prueba_matematica_moneda.py && python3 pruebas/prueba_duracion_clase.py",
+    "test": "node pruebas/prueba_v23_snippets.js && node pruebas/prueba_sw.js && python3 pruebas/prueba_version.py && python3 pruebas/prueba_actualizador.py && python3 pruebas/prueba_actualizador_mejoras.py && python3 pruebas/prueba_importador.py && python3 tools/actualizar_clases.py --revisar && python3 pruebas/prueba_temas.py && node pruebas/prueba_juego_fx.js && python3 pruebas/prueba_auditor.py && node tools/prueba_clase_e2e.js plantilla/clase_referencia.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat4_decimales.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec4_juegos_hardware.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_pizzeria_fracciones.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec5_detectives_internet.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_tienda_razones.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec4_documento_formato_tablas.html && node tools/prueba_clase_e2e.js plantilla/ejemplos/mat5_porcentajes_2h.html && python3 tools/prueba_de_mutaciones.py plantilla/clase_referencia.html && python3 pruebas/prueba_aula_integracion.py && node pruebas/prueba_servidor_abiertas.js && python3 pruebas/prueba_armar_prompt.py && python3 pruebas/prueba_matematica_moneda.py && python3 pruebas/prueba_duracion_clase.py",
     "puerta-mat4": "python3 tools/puerta_de_calidad.py plantilla/ejemplos/mat4_decimales.html",
     "test:rapido": "node pruebas/prueba_v23_snippets.js && node pruebas/prueba_sw.js && python3 pruebas/prueba_version.py && python3 tools/armar_prompt.py --verificar && python3 tools/generar_referencia_datos.py --verificar && python3 tools/actualizar_clases.py --revisar && node pruebas/prueba_juego_fx.js && python3 pruebas/prueba_auditor.py && node tools/prueba_clase_e2e.js plantilla/ejemplos/tec5_detectives_internet.html && python3 pruebas/prueba_armar_prompt.py && python3 pruebas/prueba_matematica_moneda.py && python3 pruebas/prueba_duracion_clase.py",
     "test:aula": "python3 pruebas/prueba_aula_integracion.py",
@@ -16,6 +16,7 @@
     "clases:actualizar": "python3 tools/actualizar_clases.py"
   },
   "devDependencies": {
+    "acorn": "^8.19.0",
     "jsdom": "^26.0.0"
   }
 }

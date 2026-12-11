@@ -37,7 +37,8 @@ def main():
     for d in ['data-test="siguiente"', 'data-test="nota"', 'data-test="stage"']: chk(d in html, '', f'Falta el atributo {d} (contrato de pruebas)')
     low = re.sub(r'<script[^>]*>.*?</script>', lambda m: m.group(0) if 'datos-clase' in m.group(0) else '', html, flags=re.S).lower()
     for w in PROHIBIDAS: chk(w not in low, '', f'Palabra desaconsejada en la clase: «{w}» (usa lenguaje de crecimiento)', False)
-    for w in MARCAS: chk(w not in low, '', f'Marca/personaje de terceros: «{w}» (Prioridad 50: solo contenido propio)')
+    importada = re.search(r'"origen":\s*"importada"', html) is not None   # clase pasada del formato antiguo: su contenido ya estaba publicado, se avisa pero no se bloquea
+    for w in MARCAS: chk(w not in low, '', f'Marca/personaje de terceros: «{w}» (Prioridad 50: solo contenido propio)' + (' — clase importada: revisa si quieres cambiarlo' if importada else ''), not importada)
     OK.append('sin marcas ni personajes de terceros') if not any(w in low for w in MARCAS) else None
     m = re.search(r'<script type="application/json" id="datos-clase">(.*?)</script>', html, re.S)
     if not m: E.append('No hay bloque <script id="datos-clase"> (los datos deben ir separados del motor)')
@@ -51,7 +52,7 @@ def main():
             run = 1
             for a, b in zip(S, S[1:]):
                 run = run + 1 if a['type'] == b['type'] else 1
-                if run > 2: E.append(f"Más de 2 slides seguidas del tipo {b['type']} (Prioridad 46)"); break
+                if run > 2: (A if D['meta'].get('origen') == 'importada' else E).append(f"Más de 2 slides seguidas del tipo {b['type']} (Prioridad 46)" + (' — clase importada del formato antiguo: se respeta el orden original' if D['meta'].get('origen') == 'importada' else '')); break
             chk('dba' in D['meta'] and len(D['meta']['dba']) > 10, 'DBA declarado', 'Falta meta.dba')
             mvc = re.search(r"MOTOR_VERSION = '([0-9.]+)'", html); mvc = mvc.group(1) if mvc else '?'
             chk(D['meta'].get('promptVersion') == mvc, f'sello de versión: la clase se hizo con el prompt {mvc}', f"Falta o no coincide meta.promptVersion con el motor {mvc} (clase hecha con un prompt anterior: usa prompt_armado.md vigente)")

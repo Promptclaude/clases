@@ -34,12 +34,15 @@ RX_EXT = re.compile(r'<script\b[^>]*\bsrc="([^"]+)"[^>]*>\s*</script>|<link\b[^>
 def clave(u): return u.split('?')[0].split('/')[-1]            # el archivo sin ruta ni ?v=… (la versión de caché la decide el repo de clases)
 def externos(html):
     """Etiquetas externas (scripts y estilos del sitio: Aula, minijuegos…) con su zona: 'cabeza' (antes de los datos) o 'cola' (después del motor)."""
-    corte = html.find('id="datos-clase"'); return [(m.group(0), clave(m.group(1) or m.group(2)), 'cabeza' if m.start() < corte else 'cola') for m in RX_EXT.finditer(html)]
+    corte = html.find('</head>'); corte = corte if corte >= 0 else html.find('id="datos-clase"'); return [(m.group(0), clave(m.group(1) or m.group(2)), 'cabeza' if m.start() < corte else 'cola') for m in RX_EXT.finditer(html)]
 def injertar(viejo, nuevo):
     """Devuelve (html nuevo con las piezas del sitio que la reconstrucción habría perdido, lista de piezas conservadas)."""
     ya = {c for _, c, _ in externos(nuevo)}; falta = [(tag, c, z) for tag, c, z in externos(viejo) if c not in ya]
     cabeza = ''.join(tag + '\n' for tag, _, z in falta if z == 'cabeza'); cola = ''.join(tag + '\n' for tag, _, z in falta if z == 'cola')
-    if cabeza: nuevo = nuevo.replace('<head>', '<head>\n' + cabeza, 1)
+    if cabeza:   # después de lo que el constructor ya puso en la cabeza (aula-sync.js debe seguir siendo lo primero); si no hay nada, al principio
+        fin = nuevo.find('</head>'); previos = [m.end() for m in RX_EXT.finditer(nuevo) if fin < 0 or m.start() < fin]
+        if previos: nuevo = nuevo[:previos[-1]] + '\n' + cabeza.rstrip('\n') + nuevo[previos[-1]:]
+        else: nuevo = nuevo.replace('<head>', '<head>\n' + cabeza, 1)
     if cola: nuevo = nuevo.replace('</body>', cola + '</body>', 1) if '</body>' in nuevo else nuevo + cola
     return nuevo, [c for _, c, _ in falta]
 

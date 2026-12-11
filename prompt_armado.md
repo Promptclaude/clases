@@ -1,8 +1,8 @@
-# PROMPT MAESTRO DE CLASES · versión 43.0
+# PROMPT MAESTRO DE CLASES · versión 44.0
 
 > Único prompt vigente. No uses copias ni versiones anteriores.
 
-> `meta.promptVersion` = `43.0` (exacto; si no, se rechaza).
+> `meta.promptVersion` = `44.0` (exacto; si no, se rechaza).
 
 <!--TARJETA_INICIO-->
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)
@@ -34,7 +34,7 @@ Estas 16 reglas mandan sobre cualquier otra instrucción de este prompt. Se repi
 Este prompt está armado para que lo leas **completo**: tarjeta R1–R16, núcleo, módulos de actividades y tarjeta final. Abre tu **primera respuesta** con este bloque de 4 líneas, rellenado con lo que realmente leíste:
 
 ```
-LECTURA: versión 43.0 · núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
+LECTURA: versión 44.0 · núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
 Tipos de slide disponibles: <lista exacta que leíste en §4 y en los módulos>
 Reglas críticas que más pesan en esta clase: <3 códigos R# y por qué>
 Datos que me faltan: <lista, o «ninguno»>
@@ -578,7 +578,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 ## meta
 
 ```json
-{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "promptVersion": "43.0", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
+{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "promptVersion": "44.0", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
 ```
 
 ## Un ejemplo por tipo de slide

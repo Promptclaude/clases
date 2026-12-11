@@ -7,7 +7,7 @@ Uso:  python3 tools/subir_version.py 44.0
 Cambia, en un solo paso:
   · MOTOR_VERSION en plantilla/clase_referencia.src.html   (la ÚNICA fuente de verdad de la versión)
   · meta.promptVersion de los ejemplos plantilla/ejemplos/*.datos.json
-  · version de package.json y package-lock.json (a.b.0)
+  · version de package.json y package-lock.json (a.b.0) y la versión nombrada en README.md y GUIA_DOCENTE.md
   · módulo 44 y prompt_armado.md (se regeneran; el prompt sale con la versión nueva en la primera línea y en LECTURA)
 Después: reconstruye las clases con  python3 tools/actualizar_clases.py  y corre  npm test.
 """
@@ -34,6 +34,9 @@ def main():
             d = json.load(open(f, encoding='utf8')); d['version'] = nueva + '.0'
             if '' in d.get('packages', {}): d['packages']['']['version'] = nueva + '.0'
             open(f, 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+    for doc in ('README.md', 'GUIA_DOCENTE.md'):   # los textos de ayuda nombran la versión vigente (el CHANGELOG conserva la historia)
+        f = ruta(doc)
+        if os.path.exists(f): open(f, 'w', encoding='utf8').write(open(f, encoding='utf8').read().replace(vieja, nueva))
     for s in ('generar_referencia_datos.py', 'armar_prompt.py'):
         r = subprocess.run([sys.executable, ruta('tools', s)], capture_output=True, text=True)
         if r.returncode: print(r.stdout + r.stderr); return 1

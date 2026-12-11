@@ -3,9 +3,9 @@
 Clases gamificadas en HTML para primaria (Aritmética y Tecnología e Informática, 4.° y 5.°), generadas con Claude a partir de un prompt, un motor ya probado y un banco de imágenes.
 
 ## ▶ ¿Vas a crear una clase? Usa SOLO este archivo
-**[`prompt_armado.md`](prompt_armado.md)** es el único prompt vigente (versión **43.0**: la primera línea del archivo lo dice).
+**[`prompt_armado.md`](prompt_armado.md)** es el único prompt vigente (versión **44.0**: la primera línea del archivo lo dice).
 - Enlace directo (para abrirlo o pegarlo): https://raw.githubusercontent.com/Promptclaude/clases/main/prompt_armado.md
-- Al recibirlo, la primera respuesta de Claude debe empezar con `LECTURA: versión 43.0 · …`. Si dice otra versión (v21, v26, 38…), **no es este prompt: no sigas**.
+- Al recibirlo, la primera respuesta de Claude debe empezar con `LECTURA: versión 44.0 · …`. Si dice otra versión (v21, v26, 38…), **no es este prompt: no sigas**.
 - Paso a paso para el docente: `GUIA_DOCENTE.md`.
 - Si tu asistente no puede abrir GitHub (la lectura automática a veces trae una copia guardada y vieja), **descarga `prompt_armado.md` y súbelo como archivo adjunto**, o pega su texto.
 
@@ -27,17 +27,18 @@ El formato exacto de `datos.json` está en `prompt-modulos/44_formato_de_datos.m
 Hay **una sola versión**: la del motor. El prompt la lleva estampada al armarse (`python3 tools/armar_prompt.py`).
 | Qué | Versión | Dónde se define |
 |---|---|---|
-| Motor de las clases | **43.0** | `MOTOR_VERSION` en `plantilla/clase_referencia.src.html` |
-| Prompt | **43.0** (igual que el motor, se estampa solo) | `prompt_armado.md`, armado desde `prompt-modulos/00_nucleo.md` + módulos 33–47 |
-| `package.json` | 43.0.0 | Se mantiene igual a la del motor |
+| Motor de las clases | **44.0** | `MOTOR_VERSION` en `plantilla/clase_referencia.src.html` |
+| Prompt | **44.0** (igual que el motor, se estampa solo) | `prompt_armado.md`, armado desde `prompt-modulos/00_nucleo.md` + módulos 33–47 |
+| `package.json` | 44.0.0 | Se mantiene igual a la del motor |
 
 Las versiones anteriores del prompt (v21, v26, v27 propuesta) se eliminaron del repositorio a propósito, para que nadie cree clases con instrucciones ya mejoradas.
 
 ## Que nada se quede en una versión vieja
 - **Sello obligatorio:** `datos.json` debe traer `meta.promptVersion` igual a la versión del prompt. Si falta o es otra, `construir_clase.py` **se niega a construir** y dice qué hacer (una clase hecha con un prompt anterior no pasa). El auditor lo revisa también.
 - **Una sola fuente de verdad:** `python3 tools/subir_version.py 44.0` cambia de una vez el motor, los ejemplos, `package.json` y el prompt armado.
-- **Clases ya hechas:** `python3 tools/actualizar_clases.py [CARPETA]` pasa las clases viejas al motor vigente (`--revisar` solo informa). Cada clase lleva `<meta name="generator" content="Prompt Maestro de Clases 43.0">` para ver su versión de un vistazo.
+- **Clases ya hechas:** `python3 tools/actualizar_clases.py [CARPETA]` pasa las clases viejas al motor vigente (`--revisar` solo informa). Cada clase lleva `<meta name="generator" content="Prompt Maestro de Clases 44.0">` para ver su versión de un vistazo.
 - **Actualización automática de las clases publicadas:** copia `ci-clases/actualizar-clases.yml` al repo donde se alojan las clases (`.github/workflows/`). Cada día, y cuando pulses *Run workflow*, toma la última versión de este repo y pone al día todas las clases hechas con el sistema de datos **sin cambiar la lección**: reconstruye con los mismos datos, comprueba que `slides` y `claseId` sean idénticos (el avance de los estudiantes no se pierde), pasa el auditor y una prueba de humo, conserva las piezas del sitio (Aula, minijuegos), pasa el auditor y una prueba de humo con esas piezas cargadas, y solo entonces reemplaza el archivo; si algo falla, la clase queda como estaba. Deja una tabla en `ESTADO_CLASES.md`. Las clases del formato antiguo (sin bloque de datos) se listan como «formato antiguo»: hay que recrearlas una vez con el prompt vigente.
+- **Clases del formato antiguo (sin bloque de datos):** `python3 tools/importar_clase_antigua.py CARPETA [--escribir] [--informe ARCHIVO.md]` las convierte al formato de datos conservando el contenido de la semana (lecturas con tarjetas, listas, tablas e imágenes, quizzes, completar, clasificar, enlazar, sopa de letras, ruleta como carrera de preguntas, explorador como desplegables), las construye con el motor vigente y las verifica; a partir de ahí se actualizan solas. Sin `--escribir` solo informa. No traslada el avance guardado de los estudiantes ni el chat antiguo de ARIA, el glosario, los cuadernos y las cartas sorpresa.
 - **Cambios del prompt que necesitan datos nuevos:** se escriben como migración en `tools/migraciones.py` (obligatorias) o como mejora opcional; así las clases viejas los reciben sin que Claude las rehaga.
 - **Pruebas automáticas** (`.github/workflows/pruebas.yml`): en cada cambio comprueban que el prompt armado, el módulo 44, los ejemplos y las clases estén al día.
 

@@ -3,6 +3,7 @@
    Uso:  npm install jsdom   (una vez)   →   node tools/prueba_clase_e2e.js clase.html
    Verifica T10–T23 (ver Prioridad 59/60). Sale con código 1 si algo falla. */
 const fs = require('fs'), path = require('path');
+const MOTOR_ESPERADO = /MOTOR_VERSION = '([0-9.]+)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'plantilla', 'clase_referencia.src.html'), 'utf8'))[1];   // una sola fuente de verdad: no hay que tocar la prueba al subir de versión
 const { JSDOM } = require('jsdom');
 const archivo = process.argv[2]; if (!archivo) { console.log('Uso: node tools/prueba_clase_e2e.js clase.html'); process.exit(2); }
 const HTML = fs.readFileSync(archivo, 'utf8');
@@ -497,7 +498,7 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   T('T38 · Aventura: cinemática de misión con el Rey del Caos, jefe con cara y misión de repaso (solo presentación)');
   { const w = abrir({ est: 'av38', test: { sinIntro: false } }).window, A = w.CLASE_API, d = w.document;
     const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
-    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === '43.0', 'el módulo v38 está dentro de la clase y el motor es 43.0 (incluye v39 a v43)');
+    ok(/#v38-cine/.test(estilos) && /\.v38-repaso/.test(estilos) && A.MOTOR_VERSION === MOTOR_ESPERADO, 'el módulo v38 está dentro de la clase y el motor es ' + MOTOR_ESPERADO + ' (el vigente: incluye v39 en adelante)');
     // cinemática: aparece al empezar, es saltable, se escribe sola y no vuelve a salir
     ok(!q(w, '#v38-cine'), 'antes de empezar no hay cinemática');
     clic(q(w, '#btn-empezar'));

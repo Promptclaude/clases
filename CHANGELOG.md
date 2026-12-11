@@ -2,6 +2,14 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v44 — Info enriquecida + importador de clases antiguas
+- **Motor 44.0** (`plantilla/motor/v44_info_rica_snippets.js`): un `info` puede traer `bloques` (`tag`, `h`, `p` con **negrita**, `ul`/`ol`, `destacado`, `detalle` desplegable, `tabla`, `img`). Todo texto se escapa; la imagen solo se acepta si es `data:image/` o una ruta `../recursos/imagenes/…` del propio sitio.
+- **`tools/importar_clase_antigua.py`** (+ `tools/extraer_clase_antigua.js`, usa `acorn` y `jsdom`): convierte las clases del formato antiguo al formato de datos conservando el contenido. Se probó con las 25 clases del período 4 del repo de clases: las 25 se convierten y pasan auditor + prueba de humo con los scripts del Aula/minijuegos cargados.
+- **`meta.origen: "importada"`:** el auditor avisa (no bloquea) por más de 2 `info` seguidas y por marcas de terceros, porque respeta el contenido ya publicado. Se sugiere revisar las 4 clases que mencionan «Free Fire».
+- **Actualizador:** `injertar` deja `aula-sync.js` primero en la cabeza; la zona de cada pieza del sitio se decide por `</head>`. **`subir_version.py`** también actualiza README y la guía; **`prueba_clase_e2e.js`** toma la versión esperada del motor (ya no hay que editarla).
+- **Pruebas:** `pruebas/prueba_importador.py` (14 comprobaciones); la prueba del actualizador se dividió en `prueba_actualizador.py` y `prueba_actualizador_mejoras.py`.
+- **Límites conocidos de lo importado:** el DBA se deriva del tema cuando la clase antigua no lo tenía; el «por qué» de las respuestas incorrectas es genérico («No es esa» + la retroalimentación original); el nivel de cada pregunta se asigna por posición; el tema visual es automático; se pierde el color del texto (la negrita se conserva).
+
 ## Clases que se actualizan solas (sin cambiar la lección)
 - **`tools/actualizar_clases.py` v2:** reconstruye con los mismos datos, conserva el `<title>` publicado, exige `slides` y `claseId` idénticos, pasa auditor + prueba de humo y solo entonces reemplaza; si algo falla, la clase queda intacta y se informa el motivo. Opciones `--revisar`, `--mejoras`, `--informe ESTADO.md`. Distingue «formato antiguo» (clases `semanaN_…` sin datos) de índices y portadas.
 - **`tools/migraciones.py`:** migraciones obligatorias y mejoras opcionales a `meta` (hoy: tema visual automático si falta). Nunca tocan la lección.
