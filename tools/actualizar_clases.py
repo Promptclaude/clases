@@ -9,6 +9,8 @@ Uso:
              --mejoras          además aplica las mejoras automáticas opcionales (tools/migraciones.py: p. ej. tema visual si falta)
              --informe ARCHIVO  escribe una tabla Markdown con el estado de cada clase (para el repo de clases)
              --sin-verificar    NO corre auditor + prueba de humo antes de reemplazar (no recomendado)
+             --clave-docente F  clave del panel docente (clases con perfil Aula); por defecto CARPETA/herramientas/clave_docente.txt
+             --recursos-dir D   carpeta recursos/ del sitio (versiona por contenido los scripts compartidos); por defecto CARPETA/recursos
 
 Cómo protege cada clase (si algo falla, la clase original queda INTACTA y se informa el motivo):
   1. Reconstruye con el motor vigente a un archivo temporal usando los MISMOS datos (--datos); el <title> publicado se conserva.
@@ -46,12 +48,27 @@ def injertar(viejo, nuevo):
     if cola: nuevo = nuevo.replace('</body>', cola + '</body>', 1) if '</body>' in nuevo else nuevo + cola
     return nuevo, [c for _, c, _ in falta]
 
+def perfil_de(html, d):
+    """Clases hechas con el constructor del repo de clases (mapa lateral, previa y pasos, jefe, cuadernos): se reconstruyen con el PERFIL AULA del motor único.
+    Se reconocen por el estilo del Aula y el mapa lateral; el h1/sub/título de pestaña publicados se conservan. Devuelve la lista de cambios (vacía si no aplica)."""
+    if 'aula-juego-v38.css' not in html or '#mapa-v38' not in html: return []
+    m = d.setdefault('meta', {}); c = []
+    if m.get('perfil') != 'aula-p4': m['perfil'] = 'aula-p4'; c.append('perfil Aula (aula-p4) detectado')
+    m['aula'] = True
+    av = re.search(r'aula-config\.js\?v=([\w]+)', html)
+    if av and not m.get('aulaVersion'): m['aulaVersion'] = av.group(1)
+    from html import unescape
+    h = re.search(r'<div id="fx-intro"[^>]*>.*?<h1>(.*?)</h1><p>(.*?)</p>', html, re.S); t = re.search(r'<title>(.*?)</title>', html, re.S)
+    if h and not m.get('h1'): m['h1'] = unescape(h.group(1)); m['sub'] = unescape(h.group(2))
+    if t and not m.get('tituloPagina'): m['tituloPagina'] = unescape(t.group(1))
+    return c
+
 def tupla(v): return tuple(int(x) for x in v.split('.')) if v else None
 
-def reconstruir(src, f, datos, salida):
+def reconstruir(src, f, datos, salida, extra=()):
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf8') as t: json.dump(datos, t, ensure_ascii=False); pd = t.name
     try:
-        r = subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'construir_clase.py'), src, '-o', salida, '--datos', pd, '--estampar', '--titulo-de', f], capture_output=True, text=True, timeout=240)
+        r = subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'construir_clase.py'), src, '-o', salida, '--datos', pd, '--estampar', '--titulo-de', f, *extra], capture_output=True, text=True, timeout=240)
         return r.returncode == 0 and os.path.exists(salida), (r.stdout + r.stderr).strip().splitlines()[-1:] or ['sin detalle']
     finally: os.remove(pd)
 
@@ -78,8 +95,13 @@ def main():
     args = [x for x in sys.argv[1:] if not x.startswith('--')]; flag = lambda n: n in sys.argv
     informe = sys.argv[sys.argv.index('--informe') + 1] if flag('--informe') else None
     if informe and informe in args: args.remove(informe)
+    for n in ('--clave-docente', '--recursos-dir'):
+        if flag(n) and sys.argv[sys.argv.index(n) + 1] in args: args.remove(sys.argv[sys.argv.index(n) + 1])
     src = os.path.join(RAIZ, 'plantilla', 'clase_referencia.src.html'); vigente = motor_de(open(src, encoding='utf8').read())
     base = os.path.abspath(args[0]) if args else RAIZ
+    clave = sys.argv[sys.argv.index('--clave-docente') + 1] if flag('--clave-docente') else os.path.join(base, 'herramientas', 'clave_docente.txt')   # la clave vive en el repo de clases, nunca en el creador
+    recursos = sys.argv[sys.argv.index('--recursos-dir') + 1] if flag('--recursos-dir') else os.path.join(base, 'recursos')
+    extra = (['--clave-docente', clave] if os.path.exists(clave) else []) + (['--recursos-dir', recursos] if os.path.isdir(recursos) else [])
     if args: archivos = sorted(glob.glob(os.path.join(base, '**', '*.html'), recursive=True))
     else: archivos = sorted(glob.glob(os.path.join(RAIZ, 'plantilla', 'ejemplos', '*.html'))) + [os.path.join(RAIZ, 'plantilla', 'clase_referencia.html')]
     for resto in glob.glob(os.path.join(base, '**', '.actualizando_*.html'), recursive=True): os.remove(resto)   # restos de una ejecución interrumpida
@@ -90,14 +112,14 @@ def main():
             if re.match(r'semana\d+_', os.path.basename(f)): filas.append((rel, 'anterior', '—', 'formato antiguo', 'sin bloque de datos: recrearla con el prompt vigente (no se puede actualizar sola)'))
             continue   # índices, portadas y demás páginas: no son clases del sistema
         v = motor_de(html); d1 = copy.deepcopy(d0); d1['meta']['promptVersion'] = vigente
-        cambios = migraciones.aplicar(d1, tupla(v), flag('--mejoras'))
+        cambios = perfil_de(html, d1) + migraciones.aplicar(d1, tupla(v), flag('--mejoras'))
         al_dia = v == vigente and d0.get('meta', {}).get('promptVersion') == vigente and not cambios
         if al_dia: filas.append((rel, v, vigente, 'al día', '')); continue
         hay_viejas = True
         if flag('--revisar'): filas.append((rel, v or 'anterior', vigente, 'desactualizada', '; '.join(cambios))); continue
         salida = os.path.join(os.path.dirname(f), '.actualizando_' + os.path.basename(f))   # junto a la clase: así sus rutas relativas (../../recursos/…) funcionan en la verificación
         try:
-            ok, det = reconstruir(src, f, d1, salida)
+            ok, det = reconstruir(src, f, d1, salida, extra)
             if not ok: filas.append((rel, v or 'anterior', v or '—', 'rechazada', 'no se pudo construir: ' + det[0][:140])); hay_rechazo = True; continue
             nuevo, conservadas = injertar(html, open(salida, encoding='utf8').read()); open(salida, 'w', encoding='utf8').write(nuevo)
             n = datos_de(nuevo)

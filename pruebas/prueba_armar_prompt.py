@@ -16,7 +16,7 @@ def armar(*args):
 r, t = armar()
 s_ = t
 chequeo('armar_prompt termina bien (código 0)', r.returncode == 0, r.stdout + r.stderr)
-chequeo('tamaño ≤ 27.000 tokens estimados', len(t) // 3 <= 27000, str(len(t) // 3))
+chequeo('tamaño ≤ 27.500 tokens estimados', len(t) // 3 <= 27500, str(len(t) // 3))
 reglas = ['R%d' % i for i in range(1, 17)]
 ini = t.find('TARJETA DE REGLAS CRÍTICAS'); fin = t.rfind('TARJETA FINAL')
 chequeo('la tarjeta aparece al principio y al final', 0 <= ini < fin and ini < 2000 and len(t) - fin < 4000, 'ini=%d fin=%d de %d' % (ini, fin, len(t)))

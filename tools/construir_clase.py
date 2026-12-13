@@ -9,7 +9,7 @@ Uso:  python3 tools/construir_clase.py plantilla/clase_referencia.src.html -o cl
 import argparse, json, os, re, subprocess, sys
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('plantilla'); ap.add_argument('-o', '--salida', required=True)
-    ap.add_argument('--datos'); ap.add_argument('--estampar', action='store_true', help='estampa meta.promptVersion con la versión vigente (lo usa actualizar_clases.py al migrar clases ya hechas)'); ap.add_argument('--titulo-de', help='conserva el <title> de esta clase ya publicada (por defecto, la de --datos-de)'); ap.add_argument('--datos-de', help='clase ya construida de la que se toman los datos (para pasarla al motor nuevo)'); ap.add_argument('--motor-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plantilla', 'motor'))
+    ap.add_argument('--datos'); ap.add_argument('--clave-docente', help='archivo con la clave del panel docente (clases con meta.perfil = aula-p4); NO se guarda en este repo'); ap.add_argument('--recursos-dir', help='carpeta recursos/ del repo de clases (para versionar por contenido los scripts compartidos del Aula)'); ap.add_argument('--estampar', action='store_true', help='estampa meta.promptVersion con la versión vigente (lo usa actualizar_clases.py al migrar clases ya hechas)'); ap.add_argument('--titulo-de', help='conserva el <title> de esta clase ya publicada (por defecto, la de --datos-de)'); ap.add_argument('--datos-de', help='clase ya construida de la que se toman los datos (para pasarla al motor nuevo)'); ap.add_argument('--motor-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'plantilla', 'motor'))
     ap.add_argument('--assets', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'banco-imagenes')); ap.add_argument('--presupuesto-mb', default='2.5')
     a = ap.parse_args()
     t = open(a.plantilla, encoding='utf8').read()
@@ -38,6 +38,16 @@ def main():
     sub = f"{meta['materia']} {meta['grado']}° · Semana {meta['semana']}"
     t = re.sub(r'<title>.*?</title>', lambda _: f"<title>{escape(meta['titulo'])} · {escape(sub)}</title>\n<meta name=\"generator\" content=\"Prompt Maestro de Clases {mv}\">", t, count=1, flags=re.S)
     t = re.sub(r'(<div id="fx-intro"[^>]*>.*?)<h1>.*?</h1><p>.*?</p>', lambda m: m.group(1) + f"<h1>{escape(meta['titulo'])}</h1><p>{escape(sub)}</p>", t, count=1, flags=re.S)
+    # PERFIL AULA (meta.perfil = «aula-p4»): diseño de juego a pantalla completa, previa y pasos, autoguardado + menú + panel docente, nota gigante y reintento (portados del repo de clases)
+    perfil = meta.get('perfil') == 'aula-p4'
+    if perfil:
+        if not a.clave_docente or not os.path.exists(a.clave_docente): print('✗ PERFIL AULA: falta --clave-docente ARCHIVO (la clave del panel docente no vive en este repo).'); sys.exit(4)
+        meta['aula'] = True; pd = os.path.join(a.motor_dir, 'perfil_aula'); clave = open(a.clave_docente, encoding='utf8').read().strip()
+        t = t.replace('/*@@PERFIL@@*/', '\n'.join(open(os.path.join(pd, f), encoding='utf8').read() for f in ('aula_diseno_snippets.js', 'aula_guardado_snippets.js', 'aula_nota_snippets.js')).replace('__CLAVE_DOC__', clave.replace("'", '')), 1)
+    else: t = t.replace('/*@@PERFIL@@*/', '', 1)
+    if meta.get('h1'): t = re.sub(r'(<div id="fx-intro"[^>]*>.*?)<h1>.*?</h1>', lambda m: m.group(1) + '<h1>' + escape(meta['h1']) + '</h1>', t, count=1, flags=re.S)
+    if meta.get('sub'): t = re.sub(r'(<div id="fx-intro"[^>]*>.*?</h1>)<p>.*?</p>', lambda m: m.group(1) + '<p>' + escape(meta['sub']) + '</p>', t, count=1, flags=re.S)
+    if meta.get('tituloPagina'): t = re.sub(r'<title>.*?</title>', lambda _: '<title>' + escape(meta['tituloPagina']) + '</title>', t, count=1, flags=re.S)
     tf = a.titulo_de or a.datos_de   # el <title> que alguien ajustó a mano en una clase ya publicada se conserva al actualizarla
     if tf:
         mt = re.search(r'<title>(.*?)</title>', open(tf, encoding='utf8').read(), re.S)
@@ -46,7 +56,16 @@ def main():
     if meta.get('aula'):
         base = meta.get('aulaRecursos', '../../recursos/js/'); v = ('?v=' + str(meta['aulaVersion'])) if meta.get('aulaVersion') else ''
         tags = f'<script src="{base}aula-sync.js"></script>\n<script src="{base}aula-config.js{v}"></script>\n<script src="{base}aula-contexto.js{v}"></script>\n'
+        if perfil: tags += f'<link rel="stylesheet" href="{base.replace("/js/", "/css/")}aula-juego-v38.css">\n'
         t = t.replace('<head>', '<head>\n' + tags, 1)
+    if perfil:   # scripts compartidos del Aula al final del cuerpo; ?v= = huella del archivo (se actualiza solo cuando el archivo cambia)
+        import hashlib
+        base = meta.get('aulaRecursos', '../../recursos/js/'); cola = ''
+        for n in meta.get('perfilCola', ['aula-minijuego-datos', 'aula-minijuego', 'aula-cuadernos-datos', 'aula-cuadernos', 'aula-jefe', 'aula-visual']):
+            f = os.path.join(a.recursos_dir, 'js', n + '.js') if a.recursos_dir else ''
+            v = ('?v=' + hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]) if f and os.path.exists(f) else ''
+            cola += f'<script src="{base}{n}.js{v}"></script>\n'
+        t = t.replace('</body>', cola + '</body>', 1)
     # Fondo ilustrado del tema (motor 37): solo se incrusta el de ESTA clase; sin meta.tema no hay fondo
     TEMAS_FONDO = ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche')
     t = t.replace("'asset://fondo-tema'", ("'asset://fondo-" + meta['tema'] + "'") if meta.get('tema') in TEMAS_FONDO else "''")

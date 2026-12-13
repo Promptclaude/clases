@@ -75,7 +75,7 @@ def main():
             else: OK.append(f"Duración: {len(S)} slides (clase de 2 horas)")
             # Bienvenida y pestaña deben ser de ESTA clase (no de la plantilla) · Prioridad 67
             mi = re.search(r'<div id="fx-intro".*?<h1>(.*?)</h1>', html, re.S); ti = re.search(r'<title>(.*?)</title>', html, re.S)
-            chk(bool(mi) and mi.group(1).replace('&amp;', '&').strip() == D['meta']['titulo'].strip(), '', f"La pantalla de bienvenida dice «{mi.group(1) if mi else '?'}» pero la clase se llama «{D['meta']['titulo']}» (reconstruir con construir_clase.py)")
+            chk(bool(mi) and mi.group(1).replace('&amp;', '&').strip() == (D['meta'].get('h1') or D['meta']['titulo']).strip(), '', f"La pantalla de bienvenida dice «{mi.group(1) if mi else '?'}» pero la clase se llama «{D['meta'].get('h1') or D['meta']['titulo']}» (reconstruir con construir_clase.py)")
             mt = D['meta']; tt = ti.group(1) if ti else ''   # vale el título completo o la convención del repo de clases: «Semana N · Tema · Materia G° · Período P»
             conv = f"Semana {mt.get('semana')}" in tt and str(mt.get('materia', '?')).split()[0] in tt and f"{mt.get('grado')}°" in tt and 'Reino de los decimales' not in tt.replace(mt['titulo'], '')
             chk(bool(ti) and (mt['titulo'].replace('&', '&amp;')[:25] in tt or conv), '', f"El título de la pestaña ({tt or '?'}) no corresponde a la clase")
