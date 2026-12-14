@@ -611,5 +611,21 @@ async function recorrer(w, modo, tope = 40) { let n = 0; const vistos = []; whil
   { const w = abrir({ est: 'v43c', test: { sinMovimiento: true } }).window; await recorrer(w, 'bien'); ok(!!q(w, '[data-test=fiesta]') && qa(w, '.v43-fiesta .pe').length === 0, 'con «reducir movimiento» hay fuegos quietos pero no pétalos'); w.close(); }
   { const w = abrir({ est: 'v43d' }).window; await recorrer(w, 'mal'); const nb = q(w, '[data-test=nivel-superado]'); ok(nb && (nb.dataset.logrado === '1') === !!q(w, '[data-test=fiesta]'), 'sin superar el nivel no hay fiesta: el banner es honesto'); w.close(); }
 
+  T('T45 · Botín y desvanecimiento: objetos del Mundo 7 en la final y efecto al acertar (solo presentación)');
+  { const w = abrir({ est: 'v45a' }).window, A = w.CLASE_API, d = w.document; const estilos = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    ok(/\.v45-botin/.test(estilos) && /\.v45-van/.test(estilos), 'el módulo v45 está dentro de la clase');
+    ok(!q(w, '[data-test=botin]'), 'sin terminar la clase no hay botín');
+    ok(!!(w.CLASE_API.Juego && w.CLASE_API.Juego._v45 === true), 'el desvanecimiento está enganchado una sola vez al motor del juego');
+    w.CLASE_API.Juego.evento('acierto', {}); ok(qa(w, '.v45-van').length === 1 && q(w, '.v45-van').getAttribute('aria-hidden') === 'true', 'al acertar se disuelve un efecto decorativo');
+    ok(/data:image\//.test(q(w, '.v45-van').style.cssText), 'el efecto va incrustado (sin internet)'); ok(A.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+  { const w = abrir({ est: 'v45b' }).window; await recorrer(w, 'bien'); const b = q(w, '[data-test=botin]'), nb = q(w, '[data-test=nivel-superado]'), nota = w.CLASE_API.notaOficial(), vu = w.CLASE_API.estado().vidasUsadas;
+    ok(!!b && qa(w, '[data-test=botin]').length === 1 && b.querySelectorAll('.ob').length === 3, 'la pantalla final trae el botín con 3 objetos, una sola vez');
+    ok(!!nb && nb.compareDocumentPosition(b) & 4, 'el botín va después del banner «Nivel superado»');
+    ok(q(w, '[data-test=botin-reloj]').dataset.ganado === (nota >= 3 ? '1' : '0') && q(w, '[data-test=botin-pocion]').dataset.ganado === (nota >= 4 ? '1' : '0') && q(w, '[data-test=botin-escudo]').dataset.ganado === (vu === 0 ? '1' : '0'), 'cada objeto se gana por su condición real (nota ' + nota.toFixed(1) + ', oportunidades usadas ' + vu + ')');
+    ok([...b.querySelectorAll('.ob.no')].every(x => /Falta:/.test(x.textContent)), 'lo que falta dice cómo conseguirlo'); ok(w.CLASE_API.ERRORES.length === 0, 'cero errores de JavaScript'); w.close(); }
+  { const w = abrir({ est: 'v45c' }).window; await recorrer(w, 'mal'); const b = q(w, '[data-test=botin]'), nb = q(w, '[data-test=nivel-superado]');
+    ok(!!b && q(w, '[data-test=botin-reloj]').dataset.ganado === (nb.dataset.logrado === '1' ? '1' : '0'), 'respondiendo todo mal el botín es honesto: sin nivel superado no hay reloj de arena'); w.close(); }
+  { const w = abrir({ est: 'v45d', test: { sinMovimiento: true } }).window; w.CLASE_API.Juego.evento('acierto', {}); ok(qa(w, '.v45-van').length === 0, 'con «reducir movimiento» no hay desvanecimiento'); w.close(); }
+
   console.log(`\n${pasos - fallos}/${pasos} comprobaciones OK${fallos ? ' · ' + fallos + ' ❌' : ''}`); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error('ERROR del runner:', e); process.exit(3); });

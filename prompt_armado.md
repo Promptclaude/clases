@@ -1,8 +1,8 @@
-# PROMPT MAESTRO DE CLASES · versión 44.0
+# PROMPT MAESTRO DE CLASES · versión 45.0
 
 > Único prompt vigente. No uses copias ni versiones anteriores.
 
-> `meta.promptVersion` = `44.0` (exacto; si no, se rechaza).
+> `meta.promptVersion` = `45.0` (exacto; si no, se rechaza).
 
 <!--TARJETA_INICIO-->
 ## ★ TARJETA DE REGLAS CRÍTICAS (R1–R16)
@@ -34,7 +34,7 @@ Estas 16 reglas mandan sobre cualquier otra instrucción de este prompt. Se repi
 Este prompt está armado para que lo leas **completo**: tarjeta R1–R16, núcleo, módulos de actividades y tarjeta final. Abre tu **primera respuesta** con este bloque de 4 líneas, rellenado con lo que realmente leíste:
 
 ```
-LECTURA: versión 44.0 · núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
+LECTURA: versión 45.0 · núcleo ✔ · módulos incluidos: <números y nombres> · tarjeta final ✔
 Tipos de slide disponibles: <lista exacta que leíste en §4 y en los módulos>
 Reglas críticas que más pesan en esta clase: <3 códigos R# y por qué>
 Datos que me faltan: <lista, o «ninguno»>
@@ -157,7 +157,7 @@ Tu parte al escribir la clase:
 ### 5-F. Aspecto visual: cintas de etapa y tema de color (lo pinta el motor)
 
 - **Cada slide lleva sola una cinta de color con su etapa:** 🧠 Aprende (`info`), 🤝 Lo hacemos juntos (`tf`, `fill`), 💪 Ahora tú, 🎮 ¡A jugar!, 🧪 Comprueba (`quiz`), ✍️ Explica con tus palabras (`abierta`), 🏆 Reto final. Así el estudiante ve en qué parte del ciclo va (§5-A) y la clase no se siente como una sola pantalla repetida. **No la escribas**: cámbiala solo cuando el tipo no cuente la historia, con `etapa` en la slide (`mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso`, `final`). Ejemplos: el `tf` del inicio → `calienta`; el `fill` de repaso mezclado → `repaso`; el `tf` de caza-errores → `comprueba`.
-- **Tema de color por clase (`meta.tema`):** `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
+- **Tema de color por clase (`meta.tema`):** `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche|selva`. Elige el que combine con la historia (tienda → `desierto`, mar → `oceano`, huerta → `bosque`, dulces → `dulce`) y **no repitas el de la clase anterior** de la misma materia; si no sabes cuál fue, pregúntalo. Sin `meta.tema` se usa `espacio`.
 - La mascota ARIA sale sola en la introducción y la ayuda «Cómo se juega» se pliega sola después de la primera vez de cada tipo. En celular conviene que el contenido importante quepa sin tanto desplazamiento: **frases cortas y pocas actividades por slide**.
 
 ### 5-D. Preguntas y contenido
@@ -567,7 +567,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 - `meta.cofres` y `meta.premio` son **opcionales** (monedas y cofres, núcleo §5-E): `cofres` son **exactamente 5** `{"icono": "🛒", "nombre": "Carrito de compras"}` con el tema de la clase, de menos a más valioso (icono ≤ 8 caracteres, nombre ≤ 32); `premio` es un texto de 3 a 80 caracteres con un premio real que da el docente.
 - `meta.promptVersion` (**OBLIGATORIO**): la versión de la 1.ª línea de este prompt; si falta o no coincide, se rechaza la clase.
 - `meta.perfil` (opcional): `aula-p4` = diseño del repo de clases (mapa lateral, jefe, cuadernos). Con él, `info` admite `previa` `{q,ops[],ok,porQue}` y `pasos` `[{t,d,ej}]`.
-- `meta.tema` (opcional): `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche` (núcleo §5-F). En cualquier slide, `etapa` (opcional) cambia la cinta de color automática: `mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso` o `final`.
+- `meta.tema` (opcional): `espacio|oceano|bosque|volcan|dulce|desierto|hielo|tormenta|noche|selva` (núcleo §5-F). En cualquier slide, `etapa` (opcional) cambia la cinta de color automática: `mision`, `calienta`, `aprende`, `juntos`, `tu`, `juego`, `comprueba`, `explica`, `reto`, `repaso` o `final`.
 - `meta.historia` (opcional): hasta 3 textos de ≤180 caracteres (módulo 46): ARIA avisa del problema del tema · el Rey del Caos presume · qué hacer + «¿Aceptas?».
 - `meta.aula: true` conecta la clase al Aula. `meta.aulaVersion` es solo un número (fecha `AAAAMMDD`) que obliga al navegador a recargar los scripts del Aula: copia el de la clase más reciente y no lo inventes; cámbialo solo si el docente avisa que actualizó esos scripts. Si no tienes una clase de referencia, pregúntalo.
 - Preguntas (`quiz` y `evalFinal`): `nivel` ∈ `recordar` · `comprender` · `aplicar` · `analizar`. Una sola opción con `"correcta": true`; **toda opción incorrecta lleva `porQue`**. `calc` es `null` cuando no hay operación; con operación va `{"expr": "3.4+2.15", "resultado": "5,55"}` (decimales con coma o punto) y la puerta lo recalcula.
@@ -579,7 +579,7 @@ Una clase es **solo** un JSON `{ "meta": {…}, "slides": […] }`. El motor, lo
 ## meta
 
 ```json
-{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "promptVersion": "44.0", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
+{"claseId": "mat5_p4_s5_porcentajes_2h", "semana": 5, "grado": 5, "materia": "Aritmética", "titulo": "Porcentajes y descuentos en la tienda escolar", "dba": "DBA: Resuelve problemas de compra con porcentajes sencillos y descuentos, relacionándolos con fracciones", "cofres": [{"icono": "🛒", "nombre": "Carrito de compras"}, {"icono": "🏷️", "nombre": "Etiqueta de oferta"}, {"icono": "🧮", "nombre": "Calculadora de tendero"}, {"icono": "👑", "nombre": "Corona del tendero"}, {"icono": "🏆", "nombre": "Trofeo de la tienda"}], "premio": "Elige la canción con la que empezamos la próxima clase", "tema": "desierto", "promptVersion": "45.0", "historia": ["¡Alerta en la pizzería! Las fracciones se mezclaron y nadie sabe cuánta pizza queda en cada caja.", "¡Ja, ja! Soy el Rey del Caos. Escondí los decimales dentro de los porcentajes. ¡Nadie los ordenará jamás!", "Pinta, une y compara fracciones para derrotarlo en el Reto final de la pizzería. ¿Aceptas la misión?"], "aula": true, "aulaVersion": "20261110"}
 ```
 
 ## Un ejemplo por tipo de slide

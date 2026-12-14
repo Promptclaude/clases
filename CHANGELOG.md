@@ -2,6 +2,15 @@
 
 > Las versiones anteriores del prompt (v24, v25) ya no están en el repositorio. Se pueden recuperar con `git checkout archivo-v24-v25`.
 
+## v45 — Botín y desvanecimiento (objetos del Mundo 7 + tema selva)
+- **Qué trae** (`plantilla/motor/v45_botin_desvanece_snippets.js`, `MOTOR_VERSION = '45.0'`):
+  - **Desvanecimiento al acertar:** junto al estallido mágico (v39) se disuelve un anillo de gemas, un destello en cruz o una espiral (rotan para que no se repita el mismo). Un solo efecto a la vez; con «reducir movimiento» o modo ahorro no sale.
+  - **Botín en la pantalla final**, bajo el banner «NIVEL SUPERADO»: **reloj de arena** (superar el nivel, 3,0 o más), **poción verde** (4,0 o más) y **escudo de cristal** (terminar sin gastar ninguna oportunidad). Lo ganado brilla y flota; lo que falta sale en silueta con la pista de cómo conseguirlo, para dar ganas de volver a intentarlo. Cada objeto se gana por una condición real de la nota o de las oportunidades: el botín es honesto.
+  - **Tema nuevo `selva`** (`meta.tema`: ahora 10 opciones) con el fondo de montañas de la selva del juego, paleta propia y luciérnagas verdes. La migración automática de tema lo elige para historias con selva, jungla o animales tropicales (antes «selva» caía en `bosque`).
+- **Banco:** +7 imágenes en `juego/` (`fondo-selva`, `tesoro-escudo-cristal`, `tesoro-reloj-arena`, `tesoro-pocion-verde`, `fx-desvanece-anillo`, `fx-desvanece-cruz`, `fx-desvanece-espiral`; 15–65 KB).
+- **Pruebas:** T45 en el e2e (botín por condición real, honesto si se responde todo mal, sin duplicar, sin movimiento) y `prueba_temas.py` ahora cubre `selva`. Solo presentación: no toca nota, avance ni lo guardado.
+- **Pendiente (siguientes ideas del juego):** personajes del Mundo 12 (Oni, farolillos que se apagan) como jefe de la evaluación final, estela del kunai al enviar una respuesta y más objetos del Mundo 7 (kunai, pergamino dorado, mapa del tesoro) como botín por logros de racha.
+
 ## Motor único: perfil Aula (`meta.perfil = "aula-p4"`)
 - **Las capas del repo de clases pasan al motor del creador** (`plantilla/motor/perfil_aula/`): diseño de juego a pantalla completa con mapa de la misión lateral y ARIA (`herramientas/v38.js`), **previa y pasos** en las lecturas, autoguardado garantizado + menú del estudiante + panel docente (`v39.js`), y nota gigante + reintento solo por lo que cuenta (`v40.js`). El `info` con `bloques` (v44) sigue funcionando dentro del perfil.
 - **Constructor:** `meta.perfil` activa las capas, el estilo `aula-juego-v38.css` y los scripts compartidos del Aula (minijuego, cuadernos, jefe, visual) con `?v=` = huella del archivo (`--recursos-dir`, así el navegador recarga solo lo que cambió). La **clave docente no vive en este repo**: se pasa con `--clave-docente ARCHIVO` (sin ella el constructor se niega). `meta.h1`, `meta.sub` y `meta.tituloPagina` permiten conservar la bienvenida y el título de pestaña publicados.

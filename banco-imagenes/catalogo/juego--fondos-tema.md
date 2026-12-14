@@ -1,6 +1,6 @@
 # juego/fondos-tema
 
-9 imágenes · [← volver al índice](../CATALOGO.md)
+10 imágenes · [← volver al índice](../CATALOGO.md)
 
 | Imagen | Id y qué contiene | Materia · grado | Calidad |
 |:--:|---|---|:--:|
@@ -11,5 +11,6 @@
 | <img src="../juego/fondo-hielo.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «hielo» (motor v42)"> | **`fondo-hielo`**<br>Silueta de montañas para el borde inferior de la clase con tema «hielo» (motor v42)<br><sub>`fondo` `tema` `hielo` `montañas` `paisaje`</sub> | — | 5★ |
 | <img src="../juego/fondo-noche.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «noche» (motor v42)"> | **`fondo-noche`**<br>Silueta de montañas para el borde inferior de la clase con tema «noche» (motor v42)<br><sub>`fondo` `tema` `noche` `montañas` `paisaje`</sub> | — | 5★ |
 | <img src="../juego/fondo-oceano.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «océano» (motor v37)"> | **`fondo-oceano`**<br>Silueta de montañas para el borde inferior de la clase con tema «océano» (motor v37)<br><sub>`fondo` `tema` `oceano` `montañas` `paisaje`</sub> | — | 5★ |
+| <img src="../juego/fondo-selva.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «selva» (motor v45)"> | **`fondo-selva`**<br>Silueta de montañas para el borde inferior de la clase con tema «selva» (motor v45)<br><sub>`fondo` `tema` `selva` `montañas` `paisaje`</sub> | — | 5★ |
 | <img src="../juego/fondo-tormenta.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «tormenta» (motor v42)"> | **`fondo-tormenta`**<br>Silueta de montañas para el borde inferior de la clase con tema «tormenta» (motor v42)<br><sub>`fondo` `tema` `tormenta` `montañas` `paisaje`</sub> | — | 5★ |
 | <img src="../juego/fondo-volcan.webp" width="110" alt="Silueta de montañas para el borde inferior de la clase con tema «volcán» (motor v37)"> | **`fondo-volcan`**<br>Silueta de montañas para el borde inferior de la clase con tema «volcán» (motor v37)<br><sub>`fondo` `tema` `volcan` `montañas` `paisaje`</sub> | — | 5★ |

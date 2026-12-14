@@ -1,6 +1,6 @@
 {
   "name": "clases-aula-gamificada",
-  "version": "44.0.0",
+  "version": "45.0.0",
   "private": true,
   "description": "Prompt maestro vigente, motor de referencia, banco de imágenes y herramientas de calidad para las clases",
   "scripts": {

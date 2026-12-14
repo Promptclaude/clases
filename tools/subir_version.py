@@ -36,7 +36,9 @@ def main():
             open(f, 'w', encoding='utf8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     for doc in ('README.md', 'GUIA_DOCENTE.md'):   # los textos de ayuda nombran la versión vigente (el CHANGELOG conserva la historia)
         f = ruta(doc)
-        if os.path.exists(f): open(f, 'w', encoding='utf8').write(open(f, encoding='utf8').read().replace(vieja, nueva))
+        if os.path.exists(f):   # leer ANTES de abrir para escribir (abrir con 'w' vacía el archivo)
+            texto = open(f, encoding='utf8').read().replace(vieja, nueva)
+            open(f, 'w', encoding='utf8').write(texto)
     for s in ('generar_referencia_datos.py', 'armar_prompt.py'):
         r = subprocess.run([sys.executable, ruta('tools', s)], capture_output=True, text=True)
         if r.returncode: print(r.stdout + r.stderr); return 1

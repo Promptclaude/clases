@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as T:
     # F) mejora automática: tema que falta
     esc(f'{T}/q/f.html', viejo(BASE, quitar=('tema',)))
     code, out = correr(T, '--mejoras'); f = open(f'{T}/q/f.html', encoding='utf8').read()
-    ok(code == 0 and datos(f)['meta'].get('tema') in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche') and datos(f)['slides'] == d0['slides'], '--mejoras añade el tema visual que faltaba sin tocar la lección')
+    ok(code == 0 and datos(f)['meta'].get('tema') in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche', 'selva') and datos(f)['slides'] == d0['slides'], '--mejoras añade el tema visual que faltaba sin tocar la lección')
     esc(f'{T}/q/g.html', viejo(BASE, quitar=('tema',))); code, out = correr(T)
     ok(datos(open(f'{T}/q/g.html', encoding='utf8').read())['meta'].get('tema') is None, 'sin --mejoras no se agrega nada opcional')
 print('\nTODO EN ORDEN' if not fallos else '\nHAY FALLAS'); sys.exit(1 if fallos else 0)

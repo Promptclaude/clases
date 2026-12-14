@@ -1,11 +1,11 @@
-# Los 3 temas nuevos (hielo, tormenta, noche): el constructor incrusta su fondo, el auditor los acepta y los demás temas siguen igual.
+# Los 4 temas por bioma (hielo, tormenta, noche, selva): el constructor incrusta su fondo, el auditor los acepta y los demás temas siguen igual.
 import json, os, re, subprocess, sys, tempfile
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); fallos = 0
 def ok(c, m):
     global fallos; print(('  ✅ ' if c else '  ✗ ') + m); fallos += 0 if c else 1
 base = open(os.path.join(R, 'plantilla/ejemplos/mat4_decimales.html'), encoding='utf8').read()
 m = re.search(r'<script type="application/json" id="datos-clase">(.*?)</script>', base, re.S); datos = json.loads(m.group(1))
-for tema in ['hielo', 'tormenta', 'noche', 'volcan']:
+for tema in ['hielo', 'tormenta', 'noche', 'selva', 'volcan']:
     d = json.loads(json.dumps(datos)); d['meta']['tema'] = tema
     with tempfile.TemporaryDirectory() as t:
         pd, ph = os.path.join(t, 'd.json'), os.path.join(t, 'c.html'); json.dump(d, open(pd, 'w', encoding='utf8'), ensure_ascii=False)

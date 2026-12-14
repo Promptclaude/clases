@@ -58,7 +58,7 @@ def main():
             chk(D['meta'].get('promptVersion') == mvc, f'sello de versión: la clase se hizo con el prompt {mvc}', f"Falta o no coincide meta.promptVersion con el motor {mvc} (clase hecha con un prompt anterior: usa prompt_armado.md vigente)")
             if 'cofres' in D['meta']:
                 cf = D['meta']['cofres']; chk(isinstance(cf, list) and len(cf) == 5 and all(isinstance(c, dict) and 1 <= len(str(c.get('icono', ''))) <= 8 and 1 <= len(str(c.get('nombre', ''))) <= 32 for c in cf), 'meta.cofres válido (5 cofres con icono y nombre)', 'meta.cofres debe tener exactamente 5 cofres {icono, nombre} (icono ≤ 8 caracteres, nombre ≤ 32)')
-            if 'tema' in D['meta']: chk(D['meta']['tema'] in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche'), 'meta.tema válido', 'meta.tema debe ser espacio, oceano, bosque, volcan, dulce, desierto, hielo, tormenta o noche')
+            if 'tema' in D['meta']: chk(D['meta']['tema'] in ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche', 'selva'), 'meta.tema válido', 'meta.tema debe ser espacio, oceano, bosque, volcan, dulce, desierto, hielo, tormenta, noche o selva')
             if 'historia' in D['meta']:
                 h = D['meta']['historia']; chk(isinstance(h, list) and 1 <= len(h) <= 3 and all(isinstance(x, str) and 3 <= len(x.strip()) <= 180 for x in h), 'meta.historia válida', 'meta.historia debe ser un arreglo de 1 a 3 textos de 3 a 180 caracteres')
             for s_ in D['slides']:

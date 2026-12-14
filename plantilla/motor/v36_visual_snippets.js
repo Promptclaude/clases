@@ -29,7 +29,8 @@ const V36_TEMAS = {
   desierto: { fondo: '#281604', luz: '#92400e', primario: '#c2410c', acento: '#fde68a', contorno: '#78350f' },
   hielo:    { fondo: '#06202e', luz: '#2b7a9b', primario: '#0891b2', acento: '#fbbf24', contorno: '#0e4560' },
   tormenta: { fondo: '#1a1530', luz: '#4a3f7a', primario: '#6366f1', acento: '#facc15', contorno: '#2e2760' },
-  noche:    { fondo: '#0a0f24', luz: '#27407a', primario: '#2563eb', acento: '#fde047', contorno: '#1e3a8a' }
+  noche:    { fondo: '#0a0f24', luz: '#27407a', primario: '#2563eb', acento: '#fde047', contorno: '#1e3a8a' },
+  selva:    { fondo: '#052414', luz: '#15803d', primario: '#059669', acento: '#fcd34d', contorno: '#064e3b' }
 };
 let v36TemaListo = false;
 

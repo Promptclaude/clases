@@ -13,9 +13,9 @@ Cada función debe ser idempotente (aplicarla dos veces no cambia nada la segund
 """
 import re, unicodedata, zlib
 
-TEMAS = ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche')
+TEMAS = ('espacio', 'oceano', 'bosque', 'volcan', 'dulce', 'desierto', 'hielo', 'tormenta', 'noche', 'selva')
 PALABRAS = [   # el orden importa: gana el primero que encuentre una coincidencia en título + historia + DBA
-    ('oceano', r'\b(mar|oceano|pez|peces|barco|marino|agua)\b'), ('bosque', r'\b(bosque|arbol|arboles|huerta|granja|animal|animales|planta|plantas|selva)\b'),
+    ('oceano', r'\b(mar|oceano|pez|peces|barco|marino|agua)\b'), ('selva', r'\b(selva|jungla|amazonas|tropical|loro|mono|monos|jaguar)\b'), ('bosque', r'\b(bosque|arbol|arboles|huerta|granja|animal|animales|planta|plantas)\b'),
     ('dulce', r'\b(dulce|dulces|pizza|pizzeria|fruta|frutas|helado|torta|cocina|feria|fracciones?)\b'), ('desierto', r'\b(desierto|camello|arena|tienda|precio|precios|mercado)\b'),
     ('volcan', r'\b(volcan|lava|fuego|millones|millon)\b'), ('hielo', r'\b(hielo|polo|invierno|frio|pinguino)\b'),
     ('tormenta', r'\b(tormenta|rayo|trueno|energia|electricidad)\b'), ('noche', r'\b(noche|luna|misterio|detective|detectives|sombra)\b'),

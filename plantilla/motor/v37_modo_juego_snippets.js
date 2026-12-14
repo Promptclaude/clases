@@ -19,7 +19,8 @@ const V37_CLIMA = {   // partícula por tema: color y forma (todo con CSS, sin i
   desierto: { color: '#f5d9a0', forma: 'arena',    n: 16 },
   hielo:    { color: '#eaf8ff', forma: 'copo',     n: 18 },
   tormenta: { color: '#a9b8ff', forma: 'gota',     n: 18 },
-  noche:    { color: '#fff3a8', forma: 'luz',      n: 14 }
+  noche:    { color: '#fff3a8', forma: 'luz',      n: 14 },
+  selva:    { color: '#86efac', forma: 'luz',      n: 16 }
 };
 const V37_FONDO = 'asset://fondo-tema';   // construir_clase.py lo cambia por el fondo del tema de ESTA clase (o '' si no hay tema)
 const V37_AVATARES = [   // miniaturas del banco (personajes/avatares): el estudiante elige su compañero y lo lleva en la tarjeta
